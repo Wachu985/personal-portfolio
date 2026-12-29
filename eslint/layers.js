@@ -1,7 +1,3 @@
-/**
- * Qué puede importar cada capa: otras capas y paquetes de fuera.
- * Lo que no está en la lista falla, y una carpeta que no está aquí no puede importar nada.
- */
 const LAYERS = [
   { name: 'domain', layers: [], packages: [] },
   { name: 'application', layers: ['domain'], packages: [] },
@@ -12,17 +8,16 @@ const LAYERS = [
   },
   { name: 'composition', layers: ['domain', 'application', 'infrastructure'], packages: [] },
   { name: 'presentation', layers: ['domain', 'application'], packages: ['astro:assets'] },
-  // El fondo y las animaciones funcionan sin Astro (decisión 0001, regla 2)
   { name: 'presentation/motion', layers: [], packages: [] },
   { name: 'pages', layers: ['domain', 'composition', 'presentation'], packages: [] },
 ];
 
 const HIDDEN_IMPORTS = [
-  { selector: 'ImportExpression', message: 'Usa un import normal: así se revisa la capa.' },
-  { selector: 'TSImportType', message: 'Usa "import type": así se revisa la capa.' },
+  { selector: 'ImportExpression', message: 'Use a regular import so the layer can be checked.' },
+  { selector: 'TSImportType', message: 'Use "import type" so the layer can be checked.' },
   {
     selector: 'CallExpression[callee.object.type="MetaProperty"][callee.property.name="glob"]',
-    message: 'import.meta.glob se salta la revisión de capas.',
+    message: 'import.meta.glob bypasses the layer check.',
   },
 ];
 
@@ -38,7 +33,7 @@ function onlyAllows({ name, layers, packages }) {
       patterns: [
         {
           regex: `^(?!(?:${local})(?!.*\\.\\.)|(?:${external})$)`,
-          message: `La capa "${name}" solo importa de: ${[...layers, ...packages].join(', ') || 'ella misma'}.`,
+          message: `The "${name}" layer may only import from: ${[...layers, ...packages].join(', ') || 'itself'}.`,
         },
       ],
     },
@@ -52,17 +47,17 @@ const rules = (layer) => ({
 
 export const layers = [
   {
-    name: 'capas/carpeta-desconocida',
+    name: 'layers/unknown-folder',
     files: ['src/**'],
-    rules: rules({ name: 'desconocida', layers: [], packages: [] }),
+    rules: rules({ name: 'unknown', layers: [], packages: [] }),
   },
   {
-    name: 'capas/content.config',
+    name: 'layers/content.config',
     files: ['src/content.config.ts'],
     rules: rules({ name: 'content.config', layers: ['infrastructure'], packages: [] }),
   },
   ...LAYERS.map((layer) => ({
-    name: `capas/${layer.name}`,
+    name: `layers/${layer.name}`,
     files: [`src/${layer.name}/**`],
     rules: rules(layer),
   })),
