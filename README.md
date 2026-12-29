@@ -1,56 +1,56 @@
-# Portfolio de Pedro Domínguez
+# Pedro Domínguez’s portfolio
 
-Web personal hecha con [Astro](https://astro.build) y TypeScript. Se publica como archivos estáticos.
+Personal website built with [Astro](https://astro.build) and TypeScript. It is published as static files.
 
-## Empezar
+## Getting started
 
-Necesitas Node 24 y pnpm 11.
+You need Node 24 and pnpm 11.
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-La web queda en `http://localhost:4321`.
+The site runs at `http://localhost:4321/personal-portfolio/`.
 
-## Comandos
+## Commands
 
-| Comando      | Qué hace                                                        |
-| ------------ | --------------------------------------------------------------- |
-| `pnpm dev`   | Arranca la web y la actualiza al guardar                        |
-| `pnpm check` | Pasa todo: formato, reglas de capas, tipos, pruebas y web final |
-| `pnpm test`  | Solo las pruebas                                                |
-| `pnpm build` | Genera la web en `dist/`                                        |
+| Command      | What it does                                                         |
+| ------------ | -------------------------------------------------------------------- |
+| `pnpm dev`   | Starts the site and reloads it when you save                         |
+| `pnpm check` | Runs everything: formatting, layer rules, types, tests and the build |
+| `pnpm test`  | Runs only the tests                                                  |
+| `pnpm build` | Builds the site into `dist/`                                         |
 
-## Capas
+## Layers
 
 ```text
 src/
-├─ domain/          Proyecto, trabajo y perfil, con sus reglas. No importa nada.
-├─ application/     Casos de uso y puertos (las interfaces que necesitan).
-├─ infrastructure/  Lee content/ con Astro y lo convierte al dominio.
-├─ composition/     Une cada puerto con su implementación.
-├─ presentation/    Portada (home), página de proyecto, contacto, movimiento y piezas comunes.
-└─ pages/           Rutas.
+├─ domain/          Project, job and profile, with their rules. Imports nothing.
+├─ application/     Use cases and ports (the interfaces they need).
+├─ infrastructure/  Reads content/ with Astro and converts it to the domain.
+├─ composition/     Connects each port to its implementation.
+├─ presentation/    Home, project page, contact, motion and shared components.
+└─ pages/           Routes.
 ```
 
-Las dependencias van siempre hacia `domain`. Lo que puede importar cada capa está en
-[`eslint/layers.js`](eslint/layers.js); si una importa lo que no debe, `pnpm lint` falla.
+Dependencies always point towards `domain`. What each layer may import is defined in
+[`eslint/layers.js`](eslint/layers.js). If a layer imports something it must not, `pnpm lint` fails.
 
-Para importar de otra capa se usa `@/capa/archivo`. Dentro de la misma carpeta, `./archivo`.
+Use `@/layer/file` to import from another layer, and `./file` inside the same folder.
 
-## Añadir un proyecto
+## Adding a project
 
-La web está en inglés: escribe en inglés todo lo que se lee. No hay que tocar el código. Cada carpeta de `content/projects/` es un proyecto, con su sitio en la
-portada y su propia página.
+You don’t need to touch the code. Each folder in `content/projects/` is a project, with its place on the
+home page and its own page.
 
-1. Crea `content/projects/mi-proyecto/`. El nombre de la carpeta será su dirección:
-   `/projects/mi-proyecto/`. Usa minúsculas, números y guiones.
-2. Pon dentro la captura principal, por ejemplo `cover.webp`. También valen PNG y JPG.
-3. Crea ahí mismo `project.yaml`:
+1. Create `content/projects/my-project/`. The folder name becomes its address: `/projects/my-project/`.
+   Use lowercase letters, numbers and hyphens.
+2. Add the main screenshot, for example `cover.webp`. PNG and JPG also work.
+3. Create `project.yaml` in the same folder:
 
 ```yaml
-order: 25 # su sitio en la lista; van de 10 en 10 para poder colar uno en medio
+order: 25
 name: My project
 tagline: What it does, in one sentence.
 summary: One or two more sentences.
@@ -63,8 +63,6 @@ sections:
     body: The problem and who has it.
   - title: How it’s built
     body: The decisions I made.
-
-# Lo que sigue es opcional
 gallery:
   - file: ./settings.webp
     alt: What the screenshot shows
@@ -75,68 +73,78 @@ code:
     const hello = 'world';
 links:
   - label: Code on GitHub
-    url: https://github.com/usuario/mi-proyecto
+    url: https://github.com/user/my-project
 ```
 
-Para quitar un proyecto, borra su carpeta. Para cambiar el orden, cambia `order`.
+`order` is the position in the list. The numbers go up in tens, so there is room to add a project in
+between. `gallery`, `code` and `links` are optional.
 
-## El resto del contenido
+To remove a project, delete its folder. To move it, change `order`.
 
-- **Trabajos:** un archivo por trabajo en `content/jobs/`. Se ordenan solos, del más reciente al más
-  antiguo.
-- **Tu presentación, tecnologías, formación, correo y redes:** en `content/profile.yaml`.
-- **Tu currículum:** el PDF está en `public/curriculum/`. Para cambiarlo, pon el nuevo con el mismo
-  nombre. Si cambia el nombre, cámbialo también en `resume`, en `content/profile.yaml`.
-- **Tu WhatsApp:** `whatsapp`, dentro de `contact`, en `content/profile.yaml`. Lleva el prefijo del país.
-- **Imágenes provisionales:** se llaman `placeholder.webp` y llevan `provisional: true` en `cover`. Al
-  poner la captura real, cambia `file` y borra esa línea.
-- **Si cambias una imagen, cámbiale también el nombre.** En `localhost`, el navegador guarda la antigua y
-  la sigue enseñando si se llama igual. En la web publicada no pasa.
+## The rest of the content
 
-Si falta un dato o una imagen, o un enlace está mal escrito, la web no se genera y el error dice qué
-archivo es. Una prueba comprueba además que el código no nombra ningún proyecto ni trabajo concreto.
+- **Jobs:** one file per job in `content/jobs/`. They are sorted from newest to oldest.
+- **Introduction, skills, education, email and social links:** in `content/profile.yaml`.
+- **Resume:** the PDF is in `public/curriculum/`. To update it, replace the file and keep the name. If the
+  name changes, update `resume` in `content/profile.yaml`.
+- **WhatsApp:** `whatsapp`, under `contact`, in `content/profile.yaml`. It needs the country code.
+- **Site icon:** `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`, in `public/`.
+- **Placeholder images:** add `provisional: true` to `cover`, and remove it when you add the real
+  screenshot.
 
-## El movimiento
+When you replace an image, give the new one a different name. On `localhost` the browser keeps showing the
+old one if the name is the same. This does not happen on the published site.
 
-La web se genera quieta y completa. El movimiento se pone encima con dos clases en `<html>`:
+If a value or an image is missing, or a link is wrong, the build fails and the error names the file. A test
+also checks that the code never mentions a specific project or job.
 
-- `moving`: las partículas se mueven y aparece el botón de pausa.
-- `journey`: el recorrido del portátil, solo en la portada.
+## Motion
 
-No se ponen si el sistema pide menos movimiento o ahorro de datos. Si el contenido no cabe en la
-ventana, el recorrido tampoco se activa.
+The site is built still and complete. Motion is added on top with two classes on `<html>`:
 
-| Carpeta de `src/presentation/` | Qué tiene                                                   |
-| ------------------------------ | ----------------------------------------------------------- |
-| `motion/`                      | Cámara, fotogramas, partículas y cálculos. No importa nada. |
-| `journey/`                     | Una escena por sección de la portada                        |
-| `viewer/`                      | La ficha que se abre desde la lista y el vuelo de la imagen |
-| `backdrop/`                    | El fondo de partículas y su pausa                           |
+- `moving`: the particles move and the pause button appears.
+- `journey`: the laptop journey, only on the home page.
 
-Los fotogramas del portátil están en `public/scene/`. No dependen del contenido: el alto del recorrido
-sale del número de proyectos y de trabajos.
+Neither is added when the system asks for reduced motion or data saving. The journey is also skipped when
+the content does not fit in the window.
 
-### Un gesto, una sección
+| Folder in `src/presentation/` | What it contains                                         |
+| ----------------------------- | -------------------------------------------------------- |
+| `motion/`                     | Camera, frames, particles and math. Imports nothing.     |
+| `journey/`                    | One scene per section of the home page                   |
+| `viewer/`                     | The project view opened from the list, and its animation |
+| `backdrop/`                   | The particle background and its pause button             |
 
-Un gesto de scroll cambia de sección con la animación entera, salvo en los proyectos y en su ficha. Cada
-escena dice dónde se para en `rests()`. Lo hace `SectionScroll`; sin la línea que lo crea en
-[`start-journey.ts`](src/presentation/journey/start-journey.ts) vuelve el scroll normal.
+The laptop frames are in `public/scene/`. They don’t depend on the content: the length of the journey comes
+from the number of projects and jobs.
 
-## Publicar
+### One gesture, one section
 
-La web está en `https://wachu985.github.io`. Cada `git push` a `main` pasa todas las comprobaciones y, si
-salen bien, la publica. Lo hace `.github/workflows/deploy.yml`. Si algo falla, sigue la versión anterior.
+One scroll gesture moves to the next section with the full animation, except in the project list and the
+project view. Each scene declares its stops in `rests()`, and `SectionScroll` does the rest. Remove the line
+that creates it in [`start-journey.ts`](src/presentation/journey/start-journey.ts) to get normal scrolling
+back.
 
-El repositorio se tiene que llamar `Wachu985.github.io`: con otro nombre, la web quedaría en una carpeta y
-sus direcciones no funcionarían. Si cambias de dominio, cambia también `site`, en `astro.config.ts`.
+## Deployment
 
-## A dónde llegan los mensajes
+The site is published at `https://wachu985.github.io/personal-portfolio/` with GitHub Pages. Every push to `main` runs all the
+checks and, if they pass, publishes the site. The workflow is in
+[`deploy.yml`](.github/workflows/deploy.yml). If a check fails, the previous version stays online.
 
-El formulario abre el programa de correo de quien escribe, con el mensaje ya redactado. Para usar un
-servicio, crea en `src/infrastructure/mail/` otra implementación del puerto `Mailbox` y cámbiala en
-[`src/composition/contact.ts`](src/composition/contact.ts). El formulario no se entera.
+GitHub serves the site from a folder with the name of the repository. That folder is `base` in
+`astro.config.ts`: if you rename the repository, change it too. If you move the site to its own domain,
+update `site` and remove `base`.
 
-## Licencias
+Internal links and files from `public/` get that folder from
+[`routes.ts`](src/presentation/format/routes.ts).
 
-La letra es [Geist](https://github.com/vercel/geist-font), con licencia
-[SIL OFL 1.1](src/presentation/fonts/LICENSE).
+## Contact form
+
+The form opens the visitor’s email app with the message already written. To use a mail service instead, add
+another implementation of the `Mailbox` port in `src/infrastructure/mail/` and connect it in
+[`src/composition/contact.ts`](src/composition/contact.ts). The form itself does not change.
+
+## License
+
+The typeface is [Geist](https://github.com/vercel/geist-font), under the
+[SIL OFL 1.1](src/presentation/fonts/LICENSE) license.
