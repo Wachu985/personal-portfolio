@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 import { layers } from './eslint/layers.js';
 
 export default defineConfig(
-  { ignores: ['dist/', '.astro/', 'disenos/', 'docs/'] },
+  { ignores: ['dist/', '.astro/', 'designs/', 'docs/'] },
   eslint.configs.recommended,
   tseslint.configs.strict,
   astro.configs.recommended,
