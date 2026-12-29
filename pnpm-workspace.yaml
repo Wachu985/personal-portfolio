@@ -1,0 +1,4 @@
+# Solo estos paquetes pueden ejecutar código al instalarse
+allowBuilds:
+  esbuild: true
+  sharp: true

@@ -1,0 +1,154 @@
+---
+import type { Profile } from '@/domain/profile';
+import type { Project } from '@/domain/project';
+import { sections } from '@/presentation/format/routes';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  readonly intro: Profile['projectsIntro'];
+  readonly projects: readonly Project[];
+}
+
+const { intro, projects } = Astro.props;
+const { id } = sections.projects;
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-title`}
+  data-scene="projects"
+  style={{ '--count': projects.length }}
+>
+  <div class="screen" data-screen>
+    <div class="view" data-view>
+      <div class="rail" data-rail>
+        <header>
+          <h2 id={`${id}-title`}>{intro.title}</h2>
+          {intro.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </header>
+        <ul>
+          {projects.map((project) => (
+            <li>
+              <ProjectCard project={project} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: var(--space-section) var(--space-side);
+  }
+
+  .rail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2xl);
+  }
+
+  header {
+    max-width: 44rem;
+  }
+
+  h2 {
+    margin-bottom: 0.45em;
+    font-size: var(--text-heading-large);
+    letter-spacing: var(--tracking-heading);
+    line-height: var(--leading-tight);
+  }
+
+  p {
+    max-width: 31em;
+    font-size: var(--text-lead);
+    line-height: 1.4;
+    color: var(--color-text-muted);
+  }
+
+  p + p {
+    margin-top: 0.6em;
+  }
+
+  /* Caben tantas columnas como permita el ancho, haya los proyectos que haya */
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    column-gap: var(--space-xl);
+  }
+
+  li {
+    display: grid;
+    grid-row: span 2;
+    grid-template: subgrid / minmax(0, 1fr);
+    margin-bottom: var(--space-2xl);
+  }
+
+  li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* En el recorrido la lista está dentro de la pantalla y pasa de lado. Cada proyecto añade su tramo */
+  :global(.journey) section {
+    height: calc(var(--count) * 60vh + 100vh);
+    padding: 0;
+  }
+
+  :global(.journey) .screen {
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+
+  :global(.journey) .view {
+    width: var(--view-width, 100vw);
+    height: var(--view-height, 100lvh);
+    transition: opacity 0.26s;
+  }
+
+  :global(.journey) .rail {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(3rem, 6vw, 6.5rem);
+    width: max-content;
+    height: 100%;
+    padding: 4.5rem 8vw calc(1.5rem + var(--mobile-bars)) var(--space-side);
+    will-change: transform;
+  }
+
+  :global(.journey) header {
+    width: min(80vw, 44rem);
+    max-width: none;
+  }
+
+  :global(.journey) ul {
+    display: contents;
+  }
+
+  :global(.journey) li {
+    display: block;
+    margin: 0;
+  }
+
+  @media (max-aspect-ratio: 1) {
+    :global(.journey) .rail {
+      align-items: end;
+    }
+
+    :global(.journey) header {
+      align-self: center;
+    }
+  }
+
+  @media (max-aspect-ratio: 1) and (max-height: 700px) {
+    :global(.journey) .rail {
+      padding-bottom: calc(0.75rem + var(--mobile-bars));
+    }
+  }
+</style>

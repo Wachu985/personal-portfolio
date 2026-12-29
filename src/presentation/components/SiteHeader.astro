@@ -1,0 +1,125 @@
+---
+import MotionToggle from '@/presentation/backdrop/MotionToggle.astro';
+import { homePath, sectionPath, sections } from '@/presentation/format/routes';
+import ResumeLink from './ResumeLink.astro';
+
+interface Props {
+  readonly name: string;
+  readonly role: string;
+  readonly resume: string;
+}
+
+const { name, role, resume } = Astro.props;
+---
+
+<header data-site-bar>
+  <a class="brand" href={homePath}>
+    {name}, {role.toLowerCase()}
+  </a>
+  <nav aria-label="Sections">
+    {Object.values(sections).map((section) => (
+      <a href={sectionPath(section)}>{section.label}</a>
+    ))}
+  </nav>
+  <div class="resume">
+    <ResumeLink file={resume} compact />
+  </div>
+  <MotionToggle />
+</header>
+
+<style>
+  header {
+    position: fixed;
+    z-index: var(--layer-bar);
+    inset: 0 0 auto;
+    display: flex;
+    padding: var(--space-s) var(--space-side);
+    background: linear-gradient(var(--color-background) 62%, transparent);
+  }
+
+  /* En el recorrido solo lleva fondo si hay texto debajo, y se aparta cuando pasa el portátil */
+  :global(.journey) header {
+    transition: opacity 0.25s;
+  }
+
+  :global(.journey) header:not([data-bar='solid']) {
+    background: none;
+  }
+
+  :global(.journey) header[data-bar='aside']:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Con un proyecto abierto encima manda su propia barra */
+  :global([data-viewing]) header {
+    visibility: hidden;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(1rem, 2.4vw, 2.25rem);
+    margin-left: auto;
+  }
+
+  .resume {
+    margin-left: clamp(0.75rem, 2.4vw, 2.25rem);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    text-decoration: none;
+  }
+
+  /* En pantallas táctiles el subrayado se quedaría puesto después de tocar */
+  @media (hover: hover) {
+    a:hover {
+      text-decoration: underline;
+    }
+  }
+
+  @media (max-width: 43.74em) {
+    .brand {
+      display: none;
+    }
+
+    nav {
+      flex: 1;
+      justify-content: space-between;
+      column-gap: 0.5rem;
+    }
+
+    .resume {
+      margin-left: clamp(0.5rem, 8.5vw - 1.4rem, 1.5rem);
+    }
+
+    /* Sin movimiento no hay botón de pausa y sobra sitio */
+    :global(html:not(.moving)) .resume {
+      margin-left: 1.25rem;
+    }
+  }
+
+  /* La letra encoge con la ventana para que todo siga en una línea */
+  @media (max-width: 27em) {
+    header {
+      font-size: clamp(0.8125rem, 3.7vw, 1rem);
+    }
+  }
+
+  /* Aquí no cabe: queda el botón de la portada */
+  @media (max-width: 22.4em) {
+    .resume {
+      display: none;
+    }
+  }
+
+  /* Con la letra muy grande la barra taparía media pantalla: no acompaña al bajar */
+  @media (max-width: 18em) {
+    header {
+      position: absolute;
+    }
+  }
+</style>

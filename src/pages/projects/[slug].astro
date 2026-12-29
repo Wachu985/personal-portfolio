@@ -1,0 +1,40 @@
+---
+// Una página por cada carpeta de content/projects
+import { getPortfolio } from '@/composition/portfolio';
+import type { Project } from '@/domain/project';
+import BaseLayout from '@/presentation/layouts/BaseLayout.astro';
+import NextStep from '@/presentation/project/NextStep.astro';
+import ProjectHeader from '@/presentation/project/ProjectHeader.astro';
+import ProjectStory from '@/presentation/project/ProjectStory.astro';
+
+interface Props {
+  readonly project: Project;
+  readonly next: Project | undefined;
+  readonly author: string;
+  readonly resume: string;
+}
+
+export async function getStaticPaths() {
+  const { projects, profile } = await getPortfolio();
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[index + 1], author: profile.name, resume: profile.resume },
+  }));
+}
+
+const { project, next, author, resume } = Astro.props;
+---
+
+<BaseLayout title={`${project.name} by ${author}`} description={project.tagline}>
+  <ProjectHeader slot="header" slug={project.slug} author={author} resume={resume} />
+  <ProjectStory project={project} />
+  <NextStep next={next} />
+</BaseLayout>
+
+<script>
+  // Si se recarga una ficha abierta sobre la portada, Atrás solo cambia la dirección: hay que cargar la página
+  const { pathname } = location;
+  addEventListener('popstate', () => {
+    if (location.pathname !== pathname) location.reload();
+  });
+</script>

@@ -1,0 +1,37 @@
+order: 10
+name: Video-Downloader
+tagline: Downloads video and audio, and converts them without leaving the app.
+summary: >-
+  It analyzes a link, shows the available formats and downloads them in a queue. It installs
+  on macOS, Windows and Linux with everything included.
+technologies: [Python, Flet, yt-dlp, FFmpeg, GitHub Actions]
+cover:
+  file: ./cover.webp
+  alt: Video-Downloader screen for choosing the format and quality of a download
+sections:
+  - title: What it solves
+    body: >-
+      yt-dlp and FFmpeg do the hard work, but from the command line. This app gives them a
+      window: you paste a link, choose the resolution, the format or just the audio, and watch
+      each download move forward.
+  - title: How it’s built
+    body: >-
+      The interface never calls the engines. In between there are separate services for
+      analyzing, downloading, converting and saving the history, and they notify each other
+      with events. That way I can change one part without touching the rest.
+  - title: How it’s released
+    body: >-
+      GitHub Actions runs the tests and checks the types. Then it builds on Intel and ARM for
+      all three systems. If a test fails, there’s no release.
+gallery:
+  - file: ./convert.webp
+    alt: Screen for choosing a file and the format to convert it to
+    caption: The screen for converting files
+  - file: ./settings.webp
+    alt: Settings for appearance, downloads and dependencies
+    caption: The settings, in the light theme
+links:
+  - label: Code on GitHub
+    url: https://github.com/Wachu985/Video-Downloader
+  - label: Downloads
+    url: https://github.com/Wachu985/Video-Downloader/releases

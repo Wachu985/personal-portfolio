@@ -1,0 +1,40 @@
+order: 40
+name: flutter_wireguard_vpn
+tagline: An open source library for using WireGuard in Android apps.
+summary: >-
+  It turns a tunnel on, tells you which one is running and counts the data going through. It
+  has 28 stars on GitHub.
+technologies: [Kotlin, Dart, Flutter, WireGuard]
+cover:
+  file: ./example-app.webp
+  alt: Example of an app built with the library, with the tunnel connected and its speeds
+sections:
+  - title: What it solves
+    body: >-
+      WireGuard for Android is native code. This package lets you use it from Dart with three
+      functions: change the state of the tunnel, find out which one is active and read its
+      data.
+  - title: How it’s built
+    body: >-
+      A channel connects Dart with Kotlin. If the phone grants root access, it uses
+      WireGuard’s own tools. If not, it uses the version written in Go. Whoever is building
+      the app doesn’t notice the difference.
+  - title: Open source
+    body: >-
+      It’s published on pub.dev and has 28 stars on GitHub. One of the fixes was sent in by
+      someone else.
+code:
+  language: dart
+  source: |-
+    final vpn = WireguardVpn();
+
+    await vpn.changeStateParams(
+      SetStateParams(state: true, tunnel: home),
+    );
+
+    final stats = await vpn.tunnelGetStats('home');
+links:
+  - label: Code on GitHub
+    url: https://github.com/Wachu985/flutter_wireguard_vpn
+  - label: Package on pub.dev
+    url: https://pub.dev/packages/wireguard_vpn

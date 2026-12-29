@@ -1,0 +1,34 @@
+order: 20
+name: Store management
+tagline: A store’s products, inventory and sales, on the phone and on the web.
+summary: >-
+  I built all three parts: the API, the website and the app. Both screens read the same data.
+technologies: [NestJS, MongoDB, Next.js, Flutter]
+cover:
+  file: ./dashboard-dark.webp
+  alt: Store app home screen in dark mode, with the day’s and the week’s sales
+sections:
+  - title: What it solves
+    body: >-
+      Whoever runs the store checks their products, notes down what they sell and confirms
+      the day’s sales from their phone. The website has the same information.
+  - title: How it’s built
+    body: >-
+      A REST API in NestJS stores products and inventory in MongoDB. The website, in Next.js,
+      and the app, in Flutter, are two clients of that same API.
+  - title: My part
+    body: >-
+      All of it: the data model, the server, the website and the app.
+gallery:
+  - file: ./scan.webp
+    alt: Phone camera pointing at a barcode inside a green frame
+    caption: Scanning a barcode to sell
+  - file: ./new-sale.webp
+    alt: List of products in the sale, with their quantity and price, and the total below
+    caption: The sale, before confirming it
+  - file: ./product-details.webp
+    alt: Product details with its barcode, price, profit, stock and units sold
+    caption: A product and its numbers
+  - file: ./sold-today.webp
+    alt: List of what was sold today, in dark mode, with a button to confirm the day’s sales
+    caption: What was sold today, in dark mode

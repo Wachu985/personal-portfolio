@@ -1,0 +1,112 @@
+---
+/** Sin JavaScript abre el programa de correo. Con JavaScript, avisa de los errores campo a campo. */
+interface Props {
+  readonly email: string;
+}
+
+const { email } = Astro.props;
+---
+
+<form
+  action={`mailto:${email}`}
+  method="post"
+  enctype="text/plain"
+  data-contact-form
+  data-success="Your email app has the message ready: press send there. If it didn’t open, copy my address."
+  data-failure="Your message couldn’t be sent. It’s still here: try again."
+>
+  <p>
+    <label for="name">Your name</label>
+    <input id="name" name="name" autocomplete="name" required aria-describedby="name-error" />
+    <span id="name-error" class="error" data-message="Enter your name."></span>
+  </p>
+  <p>
+    <label for="email">Your email</label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+      aria-describedby="email-error"
+    />
+    <span
+      id="email-error"
+      class="error"
+      data-message="Enter a full email address, like ana@company.com."
+    ></span>
+  </p>
+  <p>
+    <label for="body">Message</label>
+    <textarea id="body" name="body" rows="4" required aria-describedby="body-error"></textarea>
+    <span id="body-error" class="error" data-message="Write your message."></span>
+  </p>
+  <div class="send">
+    <button class="button" type="submit">
+      Send message
+    </button>
+    <span class="status" role="status">
+      It opens in your email app.
+    </span>
+  </div>
+</form>
+
+<style>
+  form {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  p {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  label {
+    font-weight: 500;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--color-field-line);
+    border-radius: var(--radius-field);
+    background: var(--color-surface);
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline-offset: 0;
+    border-color: var(--color-text);
+  }
+
+  [aria-invalid] {
+    border-color: var(--color-warning);
+  }
+
+  .error {
+    font-size: var(--text-small);
+    color: var(--color-warning);
+  }
+
+  .error:empty {
+    display: none;
+  }
+
+  .send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) 1.25rem;
+  }
+
+  .status {
+    flex: 1 1 10rem;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--color-text-muted);
+  }
+</style>

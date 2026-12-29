@@ -1,0 +1,182 @@
+---
+import type { Project } from '@/domain/project';
+import Device from '@/presentation/components/Device.astro';
+import ProjectName from '@/presentation/components/ProjectName.astro';
+import { coverAlt } from '@/presentation/format/cover-alt';
+import { projectAnchor, projectPath } from '@/presentation/format/routes';
+
+interface Props {
+  readonly project: Project;
+}
+
+const { project } = Astro.props;
+const [mainLink] = project.links;
+---
+
+<article id={projectAnchor(project.slug)}>
+  <Device
+    file={project.cover.file}
+    alt={coverAlt(project.cover)}
+    sizes="(max-width: 25rem) 90vw, 24rem"
+  />
+  <div class="text">
+    <h3>
+      <a class="open" href={projectPath(project.slug)} data-project-link>
+        <ProjectName name={project.name} />
+      </a>
+    </h3>
+    <p class="tagline">{project.tagline}</p>
+    <p class="summary">{project.summary}</p>
+    <p class="technologies">{project.technologies.join(', ')}</p>
+    <p class="actions">
+      <span class="hint" aria-hidden="true">
+        View project
+      </span>
+      {mainLink && (
+        <a href={mainLink.url} aria-label={`${mainLink.label}: ${project.name}`}>
+          {mainLink.label}
+        </a>
+      )}
+    </p>
+  </div>
+</article>
+
+<style>
+  /* La foto y el texto de cada tarjeta comparten filas con las de al lado */
+  article {
+    --device-width: 14rem;
+    --device-landscape-width: 24rem;
+
+    position: relative;
+    display: grid;
+    grid-row: span 2;
+    grid-template: subgrid / minmax(0, 1fr);
+    align-items: end;
+    gap: 1.25rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .text {
+    align-self: start;
+  }
+
+  h3 {
+    margin-bottom: var(--space-s);
+    font-size: var(--text-name);
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  /* Toda la tarjeta se puede pulsar */
+  .open::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .open:focus-visible {
+    outline: none;
+  }
+
+  .open:focus-visible::after {
+    outline: 2px solid currentColor;
+    outline-offset: 0.75rem;
+  }
+
+  .tagline {
+    margin-bottom: var(--space-s);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .technologies {
+    margin-top: var(--space-s);
+    color: var(--color-text-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-l);
+    margin-top: 0.4rem;
+  }
+
+  .actions > * {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+
+  .actions a {
+    position: relative;
+  }
+
+  .hint {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .actions a:hover,
+  article:has(.open:hover) .hint {
+    text-decoration-thickness: 2px;
+  }
+
+  article > :global(.device) {
+    transition: transform var(--duration-medium) var(--ease-out);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    article:has(.open:hover) > :global(.device) {
+      transform: translateY(-0.6rem);
+    }
+  }
+
+  /* En el recorrido, el texto va al lado de la foto; en vertical, debajo */
+  :global(.journey) article {
+    --device-width: initial;
+    --device-height: min(66svh, 42rem);
+    --device-landscape-width: initial;
+    --device-landscape-height: min(54svh, 34rem);
+
+    grid-row: auto;
+    grid-template: auto / auto minmax(0, 20rem);
+    gap: 1.75rem;
+  }
+
+  :global(.journey) .text {
+    align-self: end;
+  }
+
+  @media (max-aspect-ratio: 1) {
+    :global(.journey) article {
+      --device-height: min(44svh, 32rem, 100svh - 27.5rem);
+      --device-landscape-width: min(82vw, 36rem);
+
+      grid-template: auto auto / auto;
+      justify-items: start;
+      gap: 1.1rem;
+    }
+
+    :global(.journey) .text {
+      width: min(82vw, 23rem);
+      min-height: 18.5rem;
+    }
+  }
+
+  /* En un móvil bajo no cabe todo: el resumen se lee en la página del proyecto */
+  @media (max-aspect-ratio: 1) and (max-height: 700px) {
+    :global(.journey) article {
+      --device-height: 40svh;
+    }
+
+    :global(.journey) .text {
+      min-height: 12.5rem;
+    }
+
+    :global(.journey) .summary {
+      display: none;
+    }
+  }
+</style>

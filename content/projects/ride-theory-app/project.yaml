@@ -1,0 +1,33 @@
+order: 70
+name: Ride Theory App
+tagline: Practice exams for the driving theory test.
+summary: >-
+  It has 16 categories, timed exams, a history of results and the traffic regulations
+  offline.
+technologies: [Flutter, Riverpod, Drift, GoRouter]
+cover:
+  file: ./home-dark.webp
+  alt: Ride Theory home screen in dark mode, with a 20-question mock exam and the last score
+sections:
+  - title: What it solves
+    body: >-
+      It helps you study for the test in spare moments. You practice by category or with a
+      full, timed exam, and it keeps a history of your results.
+  - title: How it’s built
+    body: >-
+      The regulations work offline and the data is stored on the phone with Drift. The code is
+      split into layers with Clean Architecture: the exam rules know nothing about the screen
+      or the database.
+gallery:
+  - file: ./exam.webp
+    alt: Exam question with three answers, the second one selected, and the time left
+    caption: A timed exam
+  - file: ./results.webp
+    alt: Exam passed with 80%, the number of correct answers and the topics to review
+    caption: The result and what to review
+  - file: ./attempts.webp
+    alt: List of attempts with their scores and a chart of the last twelve
+    caption: Every attempt
+  - file: ./home-light.webp
+    alt: The same home screen in light mode
+    caption: The home screen in light mode

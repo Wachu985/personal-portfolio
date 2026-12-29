@@ -1,0 +1,36 @@
+---
+import type { Link } from '@/domain/link';
+
+interface Props {
+  readonly links: readonly Link[];
+  readonly label: string;
+}
+
+const { links, label } = Astro.props;
+---
+
+<ul aria-label={label}>
+  {links.map((link) => (
+    <li>
+      <a href={link.url}>{link.label}</a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: clamp(0.75rem, 3.6vw, var(--space-l));
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+</style>

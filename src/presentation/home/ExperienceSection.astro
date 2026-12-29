@@ -1,0 +1,257 @@
+---
+import { Image } from 'astro:assets';
+import type { Job } from '@/domain/job';
+import { formatPeriod } from '@/presentation/format/period';
+import { sections } from '@/presentation/format/routes';
+import board from '@/presentation/scene/board.webp';
+import JobCard from './JobCard.astro';
+
+interface Props {
+  readonly jobs: readonly Job[];
+}
+
+const { jobs } = Astro.props;
+const { id, label } = sections.experience;
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-title`}
+  data-scene="experience"
+  style={{ '--count': jobs.length }}
+>
+  <h2 id={`${id}-title`}>{label}</h2>
+  <div class="stage">
+    <div class="board">
+      <Image
+        src={board}
+        alt=""
+        widths={[640, 960, 1280, 1920, 2560]}
+        sizes="(max-aspect-ratio: 1) 120vw, max(100vw, 160vh)"
+      />
+    </div>
+    <ol>
+      {jobs.map((job) => (
+        <li>
+          <JobCard job={job} />
+        </li>
+      ))}
+    </ol>
+  </div>
+  {jobs.map((job) => (
+    <p class="label" data-label aria-hidden="true">
+      {job.company.split(' · ')[0]}
+      <span>{formatPeriod(job.period)}</span>
+    </p>
+  ))}
+</section>
+
+<style>
+  h2 {
+    padding: 6rem var(--space-side) 0;
+    font-size: var(--text-display);
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+  }
+
+  /* La placa y los trabajos ocupan la misma celda, uno encima de la otra */
+  .stage {
+    display: grid;
+    grid-template: 'stage' / minmax(0, 1fr);
+    margin-top: var(--space-xl);
+  }
+
+  .stage > * {
+    grid-area: stage;
+  }
+
+  /* La placa se queda quieta detrás mientras pasan los trabajos */
+  .board {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  .board img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Se apaga hacia los bordes y bajo el texto */
+  .board::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(var(--color-background), transparent 18% 78%, var(--color-background)),
+      linear-gradient(90deg, transparent 32%, rgb(0 0 0 / 0.9) 58%);
+  }
+
+  ol {
+    position: relative;
+    display: grid;
+    gap: 22vh;
+    width: min(38vw, 34rem);
+    margin: 0 var(--space-side) 0 auto;
+    padding: 24vh 0;
+    list-style: none;
+  }
+
+  /* El nombre que cada trabajo lleva grabado en su chip */
+  .label {
+    display: none;
+  }
+
+  /* En vertical la placa va arriba y los trabajos debajo, sobre negro */
+  @media (max-aspect-ratio: 1), (max-width: 56.24em) {
+    .stage {
+      display: block;
+    }
+
+    .board {
+      position: relative;
+      height: 62vw;
+    }
+
+    .board::after {
+      background: linear-gradient(
+        var(--color-background),
+        transparent 22% 55%,
+        var(--color-background)
+      );
+    }
+
+    ol {
+      gap: var(--space-2xl);
+      width: auto;
+      max-width: 40rem;
+      margin: 0 var(--space-side);
+      padding: var(--space-m) 0 0;
+    }
+  }
+
+  /*
+   * En el recorrido se baja hasta la placa y cada trabajo está en un chip. El alto es la bajada más un tramo
+   * por trabajo. Un enlace lleva al título, con el portátil ya abierto.
+   */
+  :global(.journey) section {
+    --dive: 360vh;
+
+    height: calc(var(--dive) + var(--count) * 125vh);
+    scroll-margin-top: calc(var(--dive) * -0.68);
+  }
+
+  :global(.journey) h2 {
+    position: fixed;
+    top: calc(100svh - 1.5rem);
+    left: var(--space-side);
+    padding: 0;
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+
+  /* Al bajar desde el último proyecto, el título lo pone su ficha */
+  :global(.journey [data-viewing]) h2 {
+    visibility: hidden;
+  }
+
+  :global(.journey) h2:focus {
+    outline: none;
+  }
+
+  :global(.journey) .board {
+    display: none;
+  }
+
+  :global(.journey) .label {
+    display: block;
+    padding: 34px 36px;
+    font-size: 58px;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: #b4b7bc;
+    pointer-events: none;
+  }
+
+  :global(.journey) .label span {
+    display: block;
+    margin-top: 12px;
+    font-size: 30px;
+    letter-spacing: 0;
+    color: #8d9096;
+  }
+
+  /* Sombra bajo el texto del trabajo que se mira */
+  :global(.journey) .stage::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    height: 100lvh;
+    background: linear-gradient(90deg, transparent 38%, rgb(0 0 0 / 0.86) 66%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+
+  :global(.journey) .stage:has([data-active])::before {
+    opacity: 1;
+  }
+
+  :global(.journey) ol {
+    position: fixed;
+    top: 0;
+    right: var(--space-side);
+    width: min(38vw, 34rem);
+    max-width: none;
+    height: 100svh;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  :global(.journey) li {
+    position: absolute;
+    inset: 50% 0 auto;
+    opacity: 0;
+    transform: translateY(calc(-50% + 14px));
+    transition:
+      opacity var(--duration-fast),
+      transform var(--duration-fast);
+  }
+
+  :global(.journey) li[data-active] {
+    opacity: 1;
+    transform: translateY(-50%);
+    transition:
+      opacity 0.4s 0.08s,
+      transform var(--duration-slow) 0.08s var(--ease-out);
+  }
+
+  @media (max-aspect-ratio: 1) {
+    :global(.journey) .stage::before {
+      background: linear-gradient(
+        transparent 20%,
+        rgb(0 0 0 / 0.86) 36%,
+        var(--color-background) 50%
+      );
+    }
+
+    :global(.journey) ol {
+      left: var(--space-side);
+      width: auto;
+    }
+
+    :global(.journey) li {
+      inset: auto 0 1.5rem;
+      transform: translateY(14px);
+    }
+
+    :global(.journey) li[data-active] {
+      transform: none;
+    }
+  }
+</style>

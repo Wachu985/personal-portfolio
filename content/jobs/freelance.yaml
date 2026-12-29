@@ -1,0 +1,10 @@
+company: Freelance
+role: Software Developer
+start: 2016
+place: Remote
+languages: [Python, Dart, TypeScript, Kotlin]
+achievements:
+  - title: My projects
+    body: >-
+      An API with its website and app, an admin panel, a desktop program, an open source
+      library and bots.

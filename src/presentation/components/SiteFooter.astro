@@ -1,0 +1,31 @@
+---
+interface Props {
+  readonly name: string;
+  readonly location: string;
+}
+
+const { name, location } = Astro.props;
+---
+
+<footer>
+  <p>{name}</p>
+  <p class="location">{location}</p>
+</footer>
+
+<style>
+  footer {
+    padding: var(--space-l) var(--space-side);
+    line-height: 1.4;
+  }
+
+  .location {
+    color: var(--color-text-muted);
+  }
+
+  /* Al final del recorrido los botones están al lado: el nombre se parte antes de tocarlos */
+  @media (max-width: 62em) and (min-aspect-ratio: 1) {
+    p {
+      max-width: 10rem;
+    }
+  }
+</style>

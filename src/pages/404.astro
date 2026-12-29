@@ -1,0 +1,16 @@
+---
+import { getPortfolio } from '@/composition/portfolio';
+import NotFound from '@/presentation/components/NotFound.astro';
+import SiteHeader from '@/presentation/components/SiteHeader.astro';
+import BaseLayout from '@/presentation/layouts/BaseLayout.astro';
+
+const { profile } = await getPortfolio();
+---
+
+<BaseLayout
+  title={`Page not found, ${profile.name}`}
+  description="This address doesn’t lead to any page."
+>
+  <SiteHeader slot="header" name={profile.name} role={profile.role} resume={profile.resume} />
+  <NotFound />
+</BaseLayout>

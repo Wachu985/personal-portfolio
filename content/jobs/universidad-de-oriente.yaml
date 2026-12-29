@@ -1,0 +1,18 @@
+company: Universidad de Oriente
+role: Full Stack Developer
+start: 2019
+end: 2023
+place: Santiago de Cuba
+languages: [TypeScript, JavaScript, Dart]
+achievements:
+  - title: ChagoTransp
+    body: >-
+      I built the city’s public transport app: a NestJS API with MongoDB, a Next.js website
+      and a Flutter app.
+  - title: ComunityClean
+    body: >-
+      People use it to request waste collection and track it: Express, PostgreSQL, a React
+      dashboard and an app.
+  - title: News app
+    body: >-
+      I built the app and the Next.js server that publishes the articles.

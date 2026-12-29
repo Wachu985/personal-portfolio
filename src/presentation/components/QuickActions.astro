@@ -1,0 +1,33 @@
+---
+import { whatsappUrl } from '@/presentation/format/whatsapp';
+import Icon from './Icon.astro';
+import ResumeLink from './ResumeLink.astro';
+
+/** Lo que tiene que estar a mano al principio y al final de la portada. */
+interface Props {
+  readonly resume: string;
+  readonly whatsapp: string;
+}
+
+const { resume, whatsapp } = Astro.props;
+---
+
+<div>
+  <ResumeLink file={resume} />
+  <a class="button quiet" href={whatsappUrl(whatsapp)}>
+    <Icon name="whatsapp" />
+    WhatsApp
+  </a>
+</div>
+
+<style>
+  div {
+    /* Los dos caben en una fila desde 320 píxeles */
+    --button-side: clamp(0.8rem, 5vw - 0.2rem, var(--space-l));
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: inherit;
+    gap: 0.75rem;
+  }
+</style>

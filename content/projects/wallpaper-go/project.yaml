@@ -1,0 +1,28 @@
+order: 80
+name: WallpaperGo
+tagline: Finds photos on Pexels and sets them as your wallpaper.
+summary: >-
+  It saves favorites and lets you choose the home screen, the lock screen or both.
+technologies: [Pexels API, Flutter, Bloc, Isar]
+cover:
+  file: ./cover.webp
+  alt: WallpaperGo photo list, with a search bar at the top
+sections:
+  - title: What it solves
+    body: >-
+      It finds a photo by keyword, downloads it and sets it as your wallpaper without leaving
+      the app. The list loads page by page as you scroll.
+  - title: How it’s built
+    body: >-
+      Each action is a separate use case: search, download or mark as favorite. Favorites are
+      stored on the phone. It comes in Spanish and English, with light and dark themes.
+gallery:
+  - file: ./photo.webp
+    alt: Photo of a road leading to the mountains, in full screen
+    caption: An open photo
+  - file: ./choose-screen.webp
+    alt: Dialog for choosing the home screen, the lock screen or both
+    caption: Where to set the wallpaper
+links:
+  - label: Code on GitHub
+    url: https://github.com/Wachu985/wallpaper-flutter-app

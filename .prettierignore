@@ -1,0 +1,5 @@
+dist/
+.astro/
+disenos/
+docs/
+pnpm-lock.yaml

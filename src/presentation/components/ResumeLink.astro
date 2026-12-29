@@ -1,0 +1,64 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  readonly file: string;
+  /** Para una barra: ocupa poco y destaca menos que el botón. */
+  readonly compact?: boolean;
+}
+
+const { file, compact = false } = Astro.props;
+---
+
+<a class:list={compact ? 'compact' : 'button'} href={file} type="application/pdf" download>
+  {!compact && <Icon name="download" />}
+  <span>
+    <span class={compact ? 'visually-hidden' : 'verb'}>{'Download '}</span>Curriculum
+  </span>
+</a>
+
+<style>
+  /* Los dos botones van en una fila: en un móvil el dibujo ya dice que se descarga */
+  @media (max-width: 30em) {
+    .verb {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  /* El marco es más bajo que la zona que se puede pulsar */
+  .compact {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    padding: 0 0.8rem;
+    text-decoration: none;
+  }
+
+  .compact::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 6px 0;
+    border: 1px solid var(--color-field-line);
+    border-radius: var(--radius-field);
+    transition:
+      background var(--duration-fast),
+      border-color var(--duration-fast);
+  }
+
+  @media (hover: hover) {
+    .compact:hover {
+      color: var(--color-background);
+    }
+
+    .compact:hover::before {
+      border-color: var(--color-text);
+      background: var(--color-text);
+    }
+  }
+</style>

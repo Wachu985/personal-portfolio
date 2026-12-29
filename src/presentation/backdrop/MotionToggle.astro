@@ -1,0 +1,40 @@
+---
+/** Para el fondo. Solo aparece si algo se mueve solo. */
+---
+
+<button type="button" data-motion-toggle aria-pressed="false" aria-label="Pause background motion">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path class="stop" d="M5 3v10M11 3v10"></path>
+    <path class="go" d="M5 3l8 5-8 5z"></path>
+  </svg>
+</button>
+
+<style>
+  button {
+    display: none;
+    place-items: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    margin: 0 -0.9rem 0 0.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  :global(.moving) button {
+    display: grid;
+  }
+
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  [aria-pressed='false'] .go,
+  [aria-pressed='true'] .stop {
+    display: none;
+  }
+</style>

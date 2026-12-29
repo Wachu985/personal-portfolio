@@ -1,0 +1,104 @@
+---
+import type { Contact } from '@/domain/profile';
+import LinkList from '@/presentation/components/LinkList.astro';
+import QuickActions from '@/presentation/components/QuickActions.astro';
+import { sections } from '@/presentation/format/routes';
+import ContactForm from './ContactForm.astro';
+
+interface Props {
+  readonly contact: Contact;
+  readonly resume: string;
+}
+
+const { contact, resume } = Astro.props;
+const { id } = sections.contact;
+---
+
+<section id={id} aria-labelledby={`${id}-title`} data-scene="contact">
+  <div class="screen" data-screen>
+    <div class="view" data-view>
+      <div class="sheet" data-sheet>
+        <div>
+          <h2 id={`${id}-title`}>{contact.title}</h2>
+          <p class="lead">{contact.body}</p>
+          <p class="lead email">
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </p>
+          <LinkList links={contact.networks} label="Social profiles" />
+          <div class="actions">
+            <QuickActions resume={resume} whatsapp={contact.whatsapp} />
+          </div>
+        </div>
+        <ContactForm email={contact.email} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 40rem);
+    gap: 2.5rem clamp(2rem, 7vw, 8rem);
+    align-items: center;
+    padding: var(--space-section) var(--space-side);
+  }
+
+  h2 {
+    margin-bottom: 0.45em;
+    font-size: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    line-height: var(--leading-tight);
+  }
+
+  .lead {
+    font-size: var(--text-lead);
+  }
+
+  .email {
+    margin-top: var(--space-m);
+  }
+
+  .email a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    overflow-wrap: anywhere;
+  }
+
+  .actions {
+    margin-top: var(--space-l);
+  }
+
+  @media (min-width: 56.25em) {
+    .sheet {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+      min-height: 100svh;
+    }
+  }
+
+  /* En el recorrido el contacto está dentro de la pantalla, y al seguir bajando el portátil se cierra */
+  :global(.journey) section {
+    height: 700vh;
+    scroll-margin-top: -205vh;
+  }
+
+  :global(.journey) .screen {
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+
+  :global(.journey) .view {
+    width: var(--view-width, 100vw);
+    height: var(--view-height, 100lvh);
+  }
+
+  :global(.journey) .sheet {
+    align-content: center;
+    min-height: 100%;
+    padding: 4.75rem var(--space-side) calc(2rem + var(--mobile-bars));
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+import type { Profile } from '@/domain/profile';
+import TextBlocks from '@/presentation/components/TextBlocks.astro';
+
+interface Props {
+  readonly profile: Profile;
+}
+
+const { skills, education } = Astro.props.profile;
+const groups = [
+  {
+    title: 'Technologies',
+    blocks: skills.map(({ title, items }) => ({ title, body: items.join(', ') })),
+  },
+  { title: 'Education and languages', blocks: education },
+];
+---
+
+<div class="scene" data-scene="skills">
+  <div class="groups" data-groups>
+    {groups.map(({ title, blocks }) => (
+      <section data-group>
+        <h2>{title}</h2>
+        <TextBlocks blocks={blocks} inline />
+      </section>
+    ))}
+  </div>
+</div>
+
+<style>
+  .groups {
+    display: grid;
+    gap: 4rem;
+    padding: var(--space-section) var(--space-side);
+  }
+
+  section {
+    display: grid;
+    gap: var(--space-l) 2rem;
+  }
+
+  h2 {
+    font-size: var(--text-title);
+  }
+
+  /* En el recorrido el texto se queda parado encima de la placa: llega entero, se lee y se va */
+  :global(.journey) .scene {
+    height: calc(110vh + var(--stops, 1) * 150vh + 90vh);
+  }
+
+  :global(.journey) .groups {
+    position: fixed;
+    top: 4.75rem;
+    right: var(--space-side);
+    left: var(--space-side);
+    align-content: center;
+    height: calc(100svh - 4.75rem - 2rem);
+    padding: 0;
+    pointer-events: none;
+  }
+
+  :global(.journey) section {
+    opacity: 0;
+    transform: translateY(4rem);
+    transition:
+      opacity var(--duration-fast),
+      transform var(--duration-slow) var(--ease-out);
+  }
+
+  :global(.journey) section[data-place='past'] {
+    transform: translateY(-4rem);
+  }
+
+  :global(.journey) section[data-place='here'] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.4s 0.08s,
+      transform var(--duration-slow) 0.08s var(--ease-out);
+    pointer-events: auto;
+  }
+
+  /* Si no cabe todo a la vez, los grupos ocupan el mismo sitio y salen de uno en uno */
+  :global(.journey) .groups[data-split] section {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+
+  @media (min-width: 56.25em) {
+    section {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+</style>

@@ -1,0 +1,56 @@
+name: Pedro Domínguez
+fullName: Pedro José Domínguez Bonilla
+role: Full Stack Developer
+location: Montevideo, Uruguay
+description: Pedro Domínguez, full stack developer. Six years building websites, apps and backend.
+introduction:
+  - >-
+    I’m a computer engineer and I’ve spent six years building websites, apps and backend.
+  - >-
+    I enjoy working on what people see and on what runs behind it.
+projectsIntro:
+  title: Some of what I’ve built
+  paragraphs:
+    - >-
+      I made these projects on my own. There are desktop programs, websites, mobile apps, an
+      open source library and Telegram bots. In some I took care of everything, from the
+      server to the screen. In others I wanted to solve one specific problem, like sharing
+      access to a VPN or studying for a driving test.
+    - >-
+      Pick any of them and I’ll tell you what it solves, how I built it and where the code
+      is.
+skills:
+  - title: On the backend
+    items: [NestJS, Express, Django, Flask, Scala, Akka, Kafka]
+  - title: On the web
+    items: [Next.js, React, Astro, Quik, TypeScript, JavaScript]
+  - title: For data mining and big data
+    items: [MongoDB, PostgreSQL, Redis, Elasticsearch, Supabase]
+  - title: On mobile
+    items: [Flutter, Swift, Kotlin]
+  - title: Tools
+    items: [Docker, GitHub Actions, GitLab, Git, Linux]
+education:
+  - title: Computer Engineering
+    body: >-
+      Universidad de Oriente, 2019–2023. I graduated top of my class.
+  - title: Languages
+    body: >-
+      Native Spanish. B1 English: I read documentation and can hold a basic conversation.
+contact:
+  title: Need a full stack developer on your team?
+  body: Tell me what your team is working on and I’ll get back to you by email.
+  email: pedrobonilla985@gmail.com
+  whatsapp: '+598 95 907 733'
+  networks:
+    - label: GitHub
+      url: https://github.com/Wachu985
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/Wachu985
+    - label: Telegram
+      url: https://t.me/Wachu985
+    - label: X
+      url: https://x.com/wachu985
+    - label: Instagram
+      url: https://www.instagram.com/wachu985/
+resume: /curriculum/Pedro-Dominguez-Curriculum.pdf

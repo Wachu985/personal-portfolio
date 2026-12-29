@@ -1,0 +1,18 @@
+company: Betterfly · Geeks Castle
+role: Software Engineer
+start: 2024
+place: Remote
+languages: [Dart, Swift, Kotlin]
+achievements:
+  - title: Buddy AI
+    body: >-
+      I built the help assistant inside the app. It keeps the conversation and takes you to
+      the screen you need.
+  - title: Health and fitness
+    body: >-
+      I connected Garmin, Fitbit, Strava, Huawei Health and other platforms, with native code
+      for iOS and Android.
+  - title: Benefits in Spain
+    body: >-
+      I built the flows for cards, health insurance, childcare and training, with SWAN
+      payments and real-time updates.

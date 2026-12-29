@@ -1,0 +1,47 @@
+---
+import type { TextBlock } from '@/domain/text-block';
+
+interface Props {
+  readonly blocks: readonly TextBlock[];
+  /** El título al lado del texto cuando hay sitio. */
+  readonly inline?: boolean;
+}
+
+const { blocks, inline = false } = Astro.props;
+---
+
+<dl class:list={{ inline }}>
+  {blocks.map(({ title, body }) => (
+    <div>
+      <dt>{title}</dt>
+      <dd>{body}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  div {
+    padding: var(--block-space, 0.7rem) 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  dt {
+    font-weight: 500;
+  }
+
+  dd {
+    color: var(--color-text-muted);
+  }
+
+  .inline div {
+    padding: var(--space-m) 0;
+  }
+
+  @media (min-width: 43.75em) {
+    .inline div {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: var(--space-l);
+    }
+  }
+</style>

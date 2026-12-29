@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageFile } from '@/domain/picture';
+import { isLandscape } from '@/domain/picture';
+
+/** Una captura dentro de su aparato: móvil si es vertical, pantalla si es apaisada. */
+interface Props {
+  readonly file: ImageFile;
+  readonly alt: string;
+  /** Ancho que ocupa en pantalla, para descargar la imagen justa. */
+  readonly sizes: string;
+  readonly priority?: boolean;
+}
+
+const { file, alt, sizes, priority = false } = Astro.props;
+---
+
+<span
+  class:list={['device', { landscape: isLandscape(file) }]}
+  style={{ '--ratio': file.width / file.height }}
+>
+  <Image
+    src={file}
+    alt={alt}
+    widths={[320, 480, 640, 960, 1280, 1920]}
+    sizes={sizes}
+    priority={priority}
+  />
+</span>
+
+<style>
+  /* Quien lo usa decide el ancho o el alto con --device-(landscape-)width o -height. Si no cabe, encoge sin deformarse */
+  .device {
+    --frame: 0.55rem;
+    --screen: var(--device-width, calc(var(--device-height) * var(--ratio)));
+
+    display: block;
+    width: calc(var(--screen) + 2 * var(--frame));
+    max-width: 100%;
+    padding: var(--frame);
+    border-radius: calc(14% + 0.4rem) / calc(6.5% + 0.4rem);
+    background: var(--color-device);
+    box-shadow: inset 0 0 0 1px var(--color-device-edge);
+  }
+
+  img {
+    width: 100%;
+    border-radius: 14% / 6.5%;
+  }
+
+  .landscape {
+    --frame: 0.4rem;
+
+    width: var(
+      --device-landscape-width,
+      calc(var(--device-landscape-height) * var(--ratio) + 2 * var(--frame))
+    );
+    border-radius: 0.8rem;
+  }
+
+  .landscape img {
+    border-radius: 0.45rem;
+  }
+</style>

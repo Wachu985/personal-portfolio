@@ -1,0 +1,28 @@
+order: 60
+name: Telegram bots
+tagline: Send a link and get the file back in the chat.
+summary: >-
+  They download from YouTube, Mediafire and Google Drive. If a file is too big, they compress
+  it and split it.
+technologies: [Python, Pyrogram, aiohttp]
+cover:
+  file: ./server-stats.webp
+  alt: Chat with MultiUploadBot, which answers with the server’s memory, disk and active downloads
+sections:
+  - title: What it solves
+    body: >-
+      Downloading a large file on a phone is a hassle. The bot downloads it for you,
+      compresses it into parts that Telegram accepts and sends them to you.
+  - title: How it’s built
+    body: >-
+      The bot and a web server share one process. The bot handles the chat. The server gives
+      each file a direct link, so you can download it from the browser.
+  - title: Always on
+    body: >-
+      They run as services. Every so often the bot visits its own address, so the hosting
+      doesn’t put it to sleep.
+links:
+  - label: Code on GitHub
+    url: https://github.com/Wachu985/CompresionTelegramBot
+  - label: Session generator
+    url: https://github.com/Wachu985/Session-String-Pyrogram

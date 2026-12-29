@@ -1,0 +1,42 @@
+---
+import { getPortfolio } from '@/composition/portfolio';
+import SiteFooter from '@/presentation/components/SiteFooter.astro';
+import SiteHeader from '@/presentation/components/SiteHeader.astro';
+import ContactSection from '@/presentation/contact/ContactSection.astro';
+import ExperienceSection from '@/presentation/home/ExperienceSection.astro';
+import Hero from '@/presentation/home/Hero.astro';
+import ProjectsSection from '@/presentation/home/ProjectsSection.astro';
+import SkillsSection from '@/presentation/home/SkillsSection.astro';
+import JourneyStage from '@/presentation/journey/JourneyStage.astro';
+import BaseLayout from '@/presentation/layouts/BaseLayout.astro';
+import ProjectViewer from '@/presentation/viewer/ProjectViewer.astro';
+
+const { profile, projects, jobs } = await getPortfolio();
+---
+
+<BaseLayout
+  title={`${profile.name}, ${profile.role.toLowerCase()}`}
+  description={profile.description}
+  journey
+>
+  <JourneyStage slot="stage" />
+  <SiteHeader slot="header" name={profile.name} role={profile.role} resume={profile.resume} />
+  <Hero profile={profile} />
+  <ProjectsSection intro={profile.projectsIntro} projects={projects} />
+  <ExperienceSection jobs={jobs} />
+  <SkillsSection profile={profile} />
+  <ContactSection contact={profile.contact} resume={profile.resume} />
+  <ProjectViewer slot="footer" />
+  <SiteFooter slot="footer" name={profile.fullName} location={profile.location} />
+</BaseLayout>
+
+<script>
+  import { createMessageSender } from '@/composition/contact';
+  import { enhanceContactForm } from '@/presentation/contact/contact-form';
+  import { startJourney } from '@/presentation/journey/start-journey';
+
+  startJourney();
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) enhanceContactForm(form, createMessageSender(new URL(form.action).pathname));
+</script>

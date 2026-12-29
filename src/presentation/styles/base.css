@@ -1,0 +1,119 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--color-background);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color: var(--color-text);
+  font: 400 var(--text-body) / var(--leading-body) var(--font-sans);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-title);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+p,
+dd {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* La acción principal de una pantalla */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 48px;
+  padding: 0 var(--button-side, var(--space-l));
+  border: 0;
+  border-radius: var(--radius-field);
+  background: var(--color-text);
+  color: var(--color-background);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* La segunda acción, al lado de la principal */
+.button.quiet {
+  border: 1px solid var(--color-field-line);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+/* En pantallas táctiles se quedaría puesto después de tocar */
+@media (hover: hover) {
+  .button:hover {
+    background: #fff;
+  }
+
+  .button.quiet:hover {
+    border-color: var(--color-text);
+    background: var(--color-surface);
+  }
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.5;
+}
+
+/* Lo que está escondido o lejos en el recorrido no se puede pulsar */
+[data-away],
+[data-away] * {
+  pointer-events: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

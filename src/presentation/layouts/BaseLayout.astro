@@ -1,0 +1,75 @@
+---
+import { Font } from 'astro:assets';
+import Backdrop from '@/presentation/backdrop/Backdrop.astro';
+import '@/presentation/styles/tokens.css';
+import '@/presentation/styles/base.css';
+
+interface Props {
+  readonly title: string;
+  readonly description: string;
+  /** La página tiene un recorrido animado, además de su versión quieta. */
+  readonly journey?: boolean;
+}
+
+const { title, description, journey = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-journey={journey}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="data:," />
+    <script is:inline>
+      // Antes de pintar: se mueve solo si no se ha pedido calma ni ahorrar datos
+      (() => {
+        const root = document.documentElement;
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (calm || navigator.connection?.saveData) return;
+        root.classList.add('moving');
+        if (root.dataset.journey === 'true') root.classList.add('journey');
+        // Si el guion no llega, queda la versión quieta
+        const giveUp = ({ target }) => {
+          if (target instanceof HTMLScriptElement) root.classList.remove('moving', 'journey');
+        };
+        addEventListener('error', giveUp, true);
+      })();
+    </script>
+    <Font cssVariable="--font-geist" preload={[{ weight: '400' }]} />
+  </head>
+  <body>
+    <a class="skip" href="#content">
+      Skip to content
+    </a>
+    <slot name="stage" />
+    <Backdrop />
+    <slot name="header" />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: fixed;
+    z-index: var(--layer-skip);
+    top: -5rem;
+    left: var(--space-m);
+    padding: 0.8rem var(--space-m);
+    background: var(--color-text);
+    color: var(--color-background);
+  }
+
+  .skip:focus {
+    top: var(--space-m);
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

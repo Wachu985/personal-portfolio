@@ -1,0 +1,80 @@
+---
+import MotionToggle from '@/presentation/backdrop/MotionToggle.astro';
+import ResumeLink from '@/presentation/components/ResumeLink.astro';
+import { homePath, projectAnchor } from '@/presentation/format/routes';
+
+interface Props {
+  readonly slug: string;
+  readonly author: string;
+  readonly resume: string;
+}
+
+const { slug, author, resume } = Astro.props;
+---
+
+<header>
+  {/* Vuelve al sitio de este proyecto en la lista, no al principio */}
+  <a class="back" data-back href={`${homePath}#${projectAnchor(slug)}`}>
+    Back to projects
+  </a>
+  <div class="end">
+    <a class="author" href={homePath}>
+      {author}
+    </a>
+    <ResumeLink file={resume} compact />
+    <MotionToggle />
+  </div>
+</header>
+
+<style>
+  header {
+    position: fixed;
+    z-index: var(--layer-bar);
+    inset: 0 0 auto;
+    display: flex;
+    padding: var(--space-s) var(--space-side);
+    background: linear-gradient(var(--color-background) 62%, transparent);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    text-decoration: none;
+  }
+
+  .back,
+  a:hover {
+    text-decoration: underline 1px;
+  }
+
+  .end {
+    display: flex;
+    column-gap: 1.25rem;
+    margin-left: auto;
+  }
+
+  @media (hover: hover) {
+    .back:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  /* Sin sitio, o sobre la lista de la que se viene, basta con volver */
+  :global(dialog) .author {
+    display: none;
+  }
+
+  @media (max-width: 30em) {
+    .author {
+      display: none;
+    }
+  }
+
+  /* Con la letra muy grande la barra taparía media pantalla: no acompaña al bajar */
+  @media (max-width: 18em) {
+    header {
+      position: absolute;
+    }
+  }
+</style>

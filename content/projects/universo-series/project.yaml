@@ -1,0 +1,35 @@
+order: 50
+name: UniversoSeries
+tagline: A TV series catalog with its own player, and the program that fills it.
+summary: >-
+  The app is for watching them on your phone. The desktop program finds the episodes and
+  uploads them to the database.
+technologies: [Supabase, Python, Flutter, Bloc, Isar]
+cover:
+  file: ./cover.webp
+  alt: UniversoSeries home screen with the latest and most popular series
+sections:
+  - title: What it solves
+    body: >-
+      It lets people watch series from a Cuban server using their national data allowance.
+      You sign in with email or Google, and it saves your favorites.
+  - title: How it’s built
+    body: >-
+      The accounts and the catalog live in Supabase. Favorites are stored on the phone itself,
+      and the video plays inside the app.
+  - title: The other half
+    body: >-
+      Filling the catalog by hand wasn’t realistic. I wrote a desktop program in Python that
+      goes through the server’s folders, finds the episodes and saves them sorted by season.
+gallery:
+  - file: ./sign-in.webp
+    alt: Sign-in form with email, password and a Google button
+    caption: Signing in, with email or Google
+  - file: ./cataloger.webp
+    alt: Desktop program form for adding a series
+    caption: The program that fills the catalog
+links:
+  - label: App code
+    url: https://github.com/Wachu985/UniversoSeries
+  - label: Desktop program code
+    url: https://github.com/Wachu985/universo_series_database

@@ -1,0 +1,119 @@
+---
+import type { Project } from '@/domain/project';
+import Device from '@/presentation/components/Device.astro';
+import ProjectName from '@/presentation/components/ProjectName.astro';
+import { projectPath, sectionPath, sections } from '@/presentation/format/routes';
+
+/** Lo que sigue al acabar un proyecto: otro proyecto o, tras el último, la experiencia. */
+interface Props {
+  readonly next?: Project | undefined;
+}
+
+const { next } = Astro.props;
+---
+
+{next ? (
+  <a class="next" href={projectPath(next.slug)} data-project-link data-next>
+    <span class="label">
+      Next project
+      <strong>
+        <ProjectName name={next.name} />
+      </strong>
+    </span>
+    <Device file={next.cover.file} alt="" sizes="(max-width: 43.74em) 44vw, 40rem" />
+  </a>
+) : (
+  <div class="ending" data-ending>
+    <a class="last" href={sectionPath(sections.experience)} data-continue>
+      <span data-hint>Continue with</span>
+      <strong>{sections.experience.label}</strong>
+    </a>
+  </div>
+)}
+
+<style>
+  a {
+    text-decoration: none;
+    color: var(--color-text-muted);
+  }
+
+  strong {
+    display: block;
+    margin-top: 0.5rem;
+    font-weight: 400;
+    letter-spacing: var(--tracking-heading);
+    line-height: 1;
+    overflow-wrap: anywhere;
+    color: var(--color-text);
+  }
+
+  .next {
+    --device-height: 60vh;
+    --device-landscape-width: min(40vw, 40rem);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-m);
+    height: 44vh;
+    min-height: 19rem;
+    margin: 0 var(--space-side);
+    padding-right: 6vw;
+    border-top: 1px solid var(--color-line);
+    overflow: clip;
+  }
+
+  /* La imagen asoma por abajo: invita a pasar al siguiente */
+  .next > :global(.device) {
+    align-self: start;
+    margin-top: 3rem;
+  }
+
+  .next strong {
+    font-size: clamp(1.9rem, 5vw, 4.6rem);
+  }
+
+  .last {
+    display: block;
+    padding: var(--space-section) var(--space-side) var(--space-l);
+  }
+
+  .last strong {
+    font-size: var(--text-display);
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+  }
+
+  /*
+   * Sobre la lista, tras el último proyecto se sigue bajando: el portátil se aleja detrás y el título se
+   * queda donde lo recoge la portada.
+   */
+  :global(dialog) .ending {
+    display: flex;
+    flex-direction: column;
+    height: 110dvh;
+    pointer-events: none;
+  }
+
+  :global(dialog) .last {
+    position: sticky;
+    bottom: calc(100dvh - 100svh + 1.5rem);
+    width: fit-content;
+    margin: auto var(--space-side) 0;
+    padding: 0;
+    pointer-events: auto;
+  }
+
+  @media (max-width: 43.74em) {
+    .next {
+      --device-width: 30vw;
+      --device-landscape-width: 44vw;
+
+      padding-right: 0;
+    }
+
+    .next strong {
+      font-size: min(6.6vw, 1.9rem);
+    }
+  }
+</style>

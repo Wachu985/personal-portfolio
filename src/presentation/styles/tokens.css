@@ -1,0 +1,56 @@
+/* Valores del diseño Portátil. Un componente usa estas variables, nunca el valor suelto. */
+:root {
+  /* Color: toda la web es negra */
+  --color-background: #000;
+  --color-surface: #101113;
+  --color-text: #e9eaec;
+  --color-text-muted: #a4a7ad;
+  --color-line: rgb(255 255 255 / 0.2);
+  --color-field-line: #7d8087;
+  --color-warning: #f0a896;
+  --color-device: #1a1b1e;
+  --color-device-edge: #4a4d54;
+
+  /* Letra */
+  --font-sans: var(--font-geist);
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --text-small: 0.9375rem;
+  --text-body: 1rem;
+  --text-lead: clamp(1.0625rem, 1.5vw, 1.375rem);
+  --text-name: 1.75rem;
+  --text-title: clamp(1.7rem, 2.7vw, 2.6rem);
+  --text-heading: clamp(2.1rem, 4.6vw, 4.6rem);
+  --text-heading-large: clamp(2.3rem, 5.6vw, 5.4rem);
+  --text-display: clamp(3rem, 9.5vw, 9.5rem);
+  --leading-heading: 1.05;
+  --leading-tight: 0.98;
+  --leading-body: 1.5;
+  --tracking-title: -0.035em;
+  --tracking-heading: -0.05em;
+
+  /* Espacio */
+  --space-side: clamp(1.25rem, 3.4vw, 3.25rem);
+  --space-xs: 0.35rem;
+  --space-s: 0.6rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4.5rem;
+  --space-section: max(14vh, 6rem);
+  --touch-target: 44px;
+  /* Lo que tapan las barras del navegador del móvil cuando están a la vista */
+  --mobile-bars: calc(100lvh - 100svh);
+  --radius-field: 0.5rem;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 0.2s;
+  --duration-medium: 0.35s;
+  --duration-slow: 0.5s;
+
+  /* Orden de las capas, de atrás hacia delante */
+  --layer-stage: -2;
+  --layer-dust: -1;
+  --layer-bar: 10;
+  --layer-skip: 20;
+}

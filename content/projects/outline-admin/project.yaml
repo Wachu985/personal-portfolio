@@ -1,0 +1,33 @@
+order: 30
+name: OutlineAdmin
+tagline: A web panel for sharing and controlling access to Outline VPN servers.
+summary: >-
+  It links each key to a person, sets a data limit and shows them how much they’ve used.
+technologies: [Python, Django, PostgreSQL, Bootstrap]
+cover:
+  file: ./plan.webp
+  alt: OutlineAdmin website, called Outline Server, with a plan of 30 GB for three months
+sections:
+  - title: What it solves
+    body: >-
+      Outline hands out access with loose keys. The panel links them to people: each user has
+      their key, their data limit and a page where they can see their usage.
+  - title: How it’s built
+    body: >-
+      When a key is created, Django requests it from the Outline server’s API, gives it a name
+      and a limit, and saves a copy in PostgreSQL. When it’s deleted, it disappears from both
+      places.
+  - title: Who can do what
+    body: >-
+      Only staff can add servers, create keys and change limits. Everyone else signs in to see
+      their own.
+gallery:
+  - file: ./user-panel.webp
+    alt: A user’s panel with the data used, the limit, the server and a button for the access key
+    caption: What each user sees
+  - file: ./plans.webp
+    alt: List of plans on a phone, with the price, the data limit and a button to buy
+    caption: The plans, on a phone
+links:
+  - label: Code on GitHub
+    url: https://github.com/Wachu985/Outline-VPN-Project

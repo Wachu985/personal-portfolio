@@ -1,0 +1,16 @@
+company: Datys
+role: Backend Developer
+start: 2023
+end: 2026
+place: Santiago de Cuba
+languages: [Scala]
+achievements:
+  - title: Microservices
+    body: >-
+      I developed them with Akka, on top of Redis, MongoDB and Elasticsearch.
+  - title: Real time
+    body: >-
+      I moved the data with Kafka and built search and analytics with Elasticsearch.
+  - title: Libraries
+    body: >-
+      I wrote shared libraries so the services didn’t repeat code.

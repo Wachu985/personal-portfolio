@@ -1,0 +1,30 @@
+{/* Aquí se abre la página de un proyecto, encima de la lista */}
+<dialog data-viewer aria-labelledby="viewer-title"></dialog>
+
+<style>
+  dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    background: none;
+  }
+
+  /* Siempre un poco más alta que la ventana: así el scroll no pasa a la página de debajo */
+  dialog > :global(article) {
+    min-height: calc(100% + 1px);
+  }
+
+  dialog :global(h1:focus) {
+    outline: none;
+  }
+</style>
