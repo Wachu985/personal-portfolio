@@ -1,4 +1,4 @@
-name: Publicar en GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -10,7 +10,6 @@ permissions:
   pages: write
   id-token: write
 
-# Si llegan dos cambios seguidos, solo se publica el último
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -20,7 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Si falla una prueba, no se publica nada y sigue la versión anterior
       - uses: withastro/action@v6
         with:
           build-cmd: pnpm run check
