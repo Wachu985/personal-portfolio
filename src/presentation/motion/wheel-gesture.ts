@@ -1,23 +1,15 @@
 import { mix } from './math';
 
-/** Milisegundos sin mover la rueda que separan un gesto del siguiente. */
 const PAUSE = 160;
-/** Un cambio de sentido más pequeño que esto es el dedo al levantarse. */
 const SMALLEST_TURN = 4;
-/** Un empujón: la rueda corre bastante más que justo antes, cuando la inercia ya se apagaba. */
 const PUSH = { size: 12, growth: 2, fading: 0.4 };
 
-/**
- * Agrupa los avisos de la rueda y del trackpad en gestos. Un solo gesto manda decenas de avisos, y los de la
- * inercia siguen llegando después de levantar los dedos.
- */
 export class WheelGesture {
   #last = -Infinity;
   #direction = 0;
   #trend = 0;
   #peak = 0;
 
-  /** Apunta un aviso. Devuelve si con él empieza otro gesto. */
   starts(delta: number, time: number): boolean {
     const size = Math.abs(delta);
     const direction = Math.sign(delta);

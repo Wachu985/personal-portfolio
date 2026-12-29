@@ -6,19 +6,15 @@ import { laptopBox } from './framing';
 import type { Box, View } from './geometry';
 import { mix, ramp, smooth } from './math';
 
-/** Dos fotogramas por cada paso de cámara. */
 const FRAMES_PER_STEP = 2;
-/** Dentro de la pantalla se lee: ahí las motas brillan menos. */
 const READING_STRENGTH = 0.52;
 
-/** Cuánto está la cámara dentro de la pantalla, de 0 a 1. */
 function insideScreen({ shot, step }: Take): number {
   if (shot === 'open') return smooth(ramp(step, 24, 35));
   if (shot === 'dive') return smooth(1 - ramp(step, 0, 9));
   return 0;
 }
 
-/** El fondo donde se leen los proyectos. */
 export const readingSpace = (view: View): DustScene => ({
   pose: READING_POSE,
   box: laptopBox(view, 1),
@@ -27,7 +23,6 @@ export const readingSpace = (view: View): DustScene => ({
 
 export type FrameUrl = (shot: Shot, index: number) => string;
 
-/** El escenario: dibuja el fotograma que toca y coloca el fondo detrás. */
 export class Stage {
   readonly #canvas: HTMLCanvasElement;
   readonly #context: CanvasRenderingContext2D;
@@ -41,7 +36,7 @@ export class Stage {
 
   constructor(canvas: HTMLCanvasElement, dust: Dust, urlOf: FrameUrl, onFrame: () => void) {
     const context = canvas.getContext('2d', { alpha: false });
-    if (!context) throw new Error('Este navegador no dibuja en 2D.');
+    if (!context) throw new Error('This browser cannot draw in 2D.');
     this.#canvas = canvas;
     this.#context = context;
     this.#dust = dust;
@@ -75,7 +70,6 @@ export class Stage {
     this.#dirty = true;
   }
 
-  /** Un punto de la película. El velo la oscurece para poder leer encima. */
   show(take: Take, box: Box, veil = 0): void {
     this.#picture = { take, box };
     this.#veil = veil;
@@ -84,19 +78,16 @@ export class Stage {
     this.#dust.place({ pose: poseAt(take), box, strength });
   }
 
-  /** Dentro de la pantalla no hay imagen: solo el espacio. */
   showSpace(): void {
     this.#dirty = this.#picture !== null;
     this.#picture = null;
     this.#dust.place(readingSpace(this.#view));
   }
 
-  /** Corre las motas hacia la izquierda, en metros. */
   shiftDust(metres: number): void {
     this.#dust.shift(metres);
   }
 
-  /** Dibuja si algo ha cambiado. */
   render(): void {
     if (!this.#dirty) return;
     this.#dirty = false;
@@ -116,7 +107,6 @@ export class Stage {
     }
   }
 
-  /** Si la imagen no llega al borde de la ventana, se funde con el negro. */
   #fadeEdges(box: Box): void {
     const { width, height } = this.#view;
     const right = box.x + box.width;

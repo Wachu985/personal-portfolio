@@ -43,7 +43,6 @@ const groups = [
     font-size: var(--text-title);
   }
 
-  /* En el recorrido el texto se queda parado encima de la placa: llega entero, se lee y se va */
   :global(.journey) .scene {
     height: calc(110vh + var(--stops, 1) * 150vh + 90vh);
   }
@@ -80,7 +79,6 @@ const groups = [
     pointer-events: auto;
   }
 
-  /* Si no cabe todo a la vez, los grupos ocupan el mismo sitio y salen de uno en uno */
   :global(.journey) .groups[data-split] section {
     grid-area: 1 / 1;
     align-self: center;

@@ -2,15 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { createLink } from '@/domain/link';
 
 describe('createLink', () => {
-  it('acepta una dirección https completa', () => {
-    const link = { label: 'Código', url: 'https://github.com/ada/motor' };
+  it('accepts a full https address', () => {
+    const link = { label: 'Code', url: 'https://github.com/ada/engine' };
     expect(createLink(link)).toEqual(link);
   });
 
-  it.each(['github.com/ada', 'http://ejemplo.com', 'javascript:alert(1)', '/projects/'])(
-    'rechaza "%s"',
+  it.each(['github.com/ada', 'http://example.com', 'javascript:alert(1)', '/projects/'])(
+    'rejects "%s"',
     (url) => {
-      expect(() => createLink({ label: 'Código', url })).toThrow('"Código" necesita una dirección');
+      expect(() => createLink({ label: 'Code', url })).toThrow(
+        '"Code" needs a full https:// address',
+      );
     },
   );
 });

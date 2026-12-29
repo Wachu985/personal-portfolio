@@ -3,15 +3,17 @@ import { createJob } from '@/domain/job';
 import { aJob } from '../builders';
 
 describe('createJob', () => {
-  it('acepta un trabajo completo', () => {
+  it('accepts a complete job', () => {
     expect(createJob(aJob())).toEqual(aJob());
   });
 
-  it('pide al menos un lenguaje', () => {
-    expect(() => createJob(aJob({ languages: [] }))).toThrow('al menos un lenguaje');
+  it('requires at least one language', () => {
+    expect(() => createJob(aJob({ languages: [] }))).toThrow('at least one language');
   });
 
-  it('pide al menos un logro', () => {
-    expect(() => createJob(aJob({ achievements: [] }))).toThrow('al menos un logro');
+  it('requires at least one achievement', () => {
+    expect(() => createJob(aJob({ achievements: [] }))).toThrow(
+      'at least one entry in "achievements"',
+    );
   });
 });

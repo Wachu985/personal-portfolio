@@ -15,7 +15,6 @@ export const astroProjectRepository: ProjectRepository = {
           tagline: data.tagline,
           summary: data.summary,
           technologies: data.technologies,
-          // Las imágenes se pasan tal cual: Astro reconoce el objeto original al optimizarlas, no una copia.
           cover: data.cover,
           sections: data.sections,
           gallery: data.gallery,

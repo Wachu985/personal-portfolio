@@ -8,18 +8,15 @@ import { createMotes, moteAt } from './motes';
 
 const MOST = 3600;
 const FEWEST = 300;
-/** Altos de imagen al cuadrado por cada mota: deja una por cada 6200 píxeles a la vista. */
 const AREA_PER_MOTE = 139.5;
 const MARGIN = 4;
 
 export interface DustScene {
   readonly pose: Pose;
   readonly box: Box;
-  /** De 0 a 1: donde hay que leer, brillan menos. */
   readonly strength: number;
 }
 
-/** Motas sueltas alrededor del portátil. Tienen sitio en el espacio: al moverse la cámara, se desplazan. */
 export class Dust {
   readonly #canvas: HTMLCanvasElement;
   readonly #context: CanvasRenderingContext2D;
@@ -34,13 +31,12 @@ export class Dust {
 
   constructor(canvas: HTMLCanvasElement, clock: DriftClock) {
     const context = canvas.getContext('2d');
-    if (!context) throw new Error('Este navegador no dibuja en 2D.');
+    if (!context) throw new Error('This browser cannot draw in 2D.');
     this.#canvas = canvas;
     this.#context = context;
     this.#clock = clock;
   }
 
-  /** `laptop` es el sitio de la imagen con el portátil entero: de su alto sale cuántas motas hay. */
   resize(view: View, laptop: Box): void {
     this.#view = view;
     this.#density = Math.min(devicePixelRatio, 2);
@@ -55,13 +51,11 @@ export class Dust {
     this.#dirty = true;
   }
 
-  /** Corre las motas hacia la izquierda, en metros. */
   shift(metres: number): void {
     this.#shift = metres;
     this.#dirty = true;
   }
 
-  /** Dibuja si algo ha cambiado. Devuelve si las motas siguen moviéndose solas. */
   render(): boolean {
     const drifting = !this.#clock.stopped;
     if (this.#scene && (drifting || this.#dirty)) this.#draw(this.#scene);
@@ -103,7 +97,6 @@ export class Dust {
     context.globalAlpha = 1;
   }
 
-  /** El portátil va por delante: borra lo que tapa, menos la pantalla, que deja ver el fondo. */
   #cutOutLaptop({ pose, box }: DustScene): void {
     const context = this.#context;
     const { lid, screen, body } = silhouettesOf(pose, box);

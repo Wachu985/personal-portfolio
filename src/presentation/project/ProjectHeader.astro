@@ -13,7 +13,6 @@ const { slug, author, resume } = Astro.props;
 ---
 
 <header>
-  {/* Vuelve al sitio de este proyecto en la lista, no al principio */}
   <a class="back" data-back href={`${homePath}#${projectAnchor(slug)}`}>
     Back to projects
   </a>
@@ -60,7 +59,6 @@ const { slug, author, resume } = Astro.props;
     }
   }
 
-  /* Sin sitio, o sobre la lista de la que se viene, basta con volver */
   :global(dialog) .author {
     display: none;
   }
@@ -71,7 +69,6 @@ const { slug, author, resume } = Astro.props;
     }
   }
 
-  /* Con la letra muy grande la barra taparía media pantalla: no acompaña al bajar */
   @media (max-width: 18em) {
     header {
       position: absolute;

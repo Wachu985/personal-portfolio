@@ -1,18 +1,15 @@
 import { mix } from './math';
 import type { Vector } from './vector';
 
-/** Las motas flotan en un cubo de este medio lado, en metros. Al salir por una cara entran por la otra. */
 export const REACH = 1.7;
 
 export interface Mote {
   readonly start: Vector;
-  /** Metros por segundo en cada eje. */
   readonly velocity: Vector;
   readonly size: number;
   readonly brightness: number;
 }
 
-/** Números al azar, pero siempre los mismos: así todas las páginas tienen el mismo fondo. */
 function seededRandom(seed: number): () => number {
   let state = seed;
   return () => {
@@ -40,11 +37,9 @@ export function createMotes(count: number, seed = 1985): Mote[] {
   });
 }
 
-/** Devuelve al cubo lo que se ha salido. */
 const wrap = (value: number): number =>
   value - Math.floor((value + REACH) / (REACH * 2)) * REACH * 2;
 
-/** Sitio de una mota en un segundo dado. `shift` corre todo el fondo hacia la izquierda. */
 export const moteAt = ({ start, velocity }: Mote, seconds: number, shift: number): Vector => [
   wrap(start[0] + velocity[0] * seconds - shift),
   wrap(start[1] + velocity[1] * seconds),

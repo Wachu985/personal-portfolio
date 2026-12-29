@@ -7,16 +7,13 @@ import type { View } from '@/presentation/motion/geometry';
 import { Loop } from '@/presentation/motion/loop';
 import { readingSpace } from '@/presentation/motion/stage';
 
-/** Quien decide qué se ve detrás de la página en cada momento. */
 export interface Director {
   resize(view: View): void;
-  /** Prepara un fotograma. Devuelve si necesita otro después. */
   step(seconds: number): boolean;
 }
 
-const STORE_KEY = 'fondo';
+const STORE_KEY = 'backdrop';
 
-/** La hora del fondo dura lo que la visita. Si el navegador no deja guardarla, empieza en cada página. */
 const visitStore: ClockStore = {
   read: () => {
     try {
@@ -29,18 +26,16 @@ const visitStore: ClockStore = {
     try {
       sessionStorage.setItem(STORE_KEY, value);
     } catch {
-      // Sin permiso para guardar, la pausa vale solo en esta página
+      return;
     }
   },
 };
 
-/** Para quien prefiere que nada se mueva: las motas están, pero quietas. */
 const stillStore: ClockStore = {
   read: () => JSON.stringify({ lost: 0, stoppedAt: 0 }),
   write: () => undefined,
 };
 
-/** El fondo de motas que hay detrás de todas las páginas, y el botón que lo para. */
 export class Backdrop {
   readonly dust: Dust;
   readonly #canvas: HTMLCanvasElement;
@@ -65,7 +60,6 @@ export class Backdrop {
     this.refreshToggles();
   }
 
-  /** Cede el fondo a otro director, o con `null` lo deja en calma. */
   direct(director: Director | null): void {
     this.#director = director;
     this.measure(true);
@@ -75,7 +69,6 @@ export class Backdrop {
     this.#loop.wake();
   }
 
-  /** Vuelve a medir la ventana. Con `force`, también si no ha cambiado: el contenido puede haberlo hecho. */
   measure(force = false): void {
     const { clientWidth: width, clientHeight: height } = this.#canvas;
     if (!force && width === this.#view.width && height === this.#view.height) return;
@@ -86,12 +79,10 @@ export class Backdrop {
       this.dust.shift(0);
       this.dust.place(readingSpace(this.#view));
     }
-    // Cambiar de tamaño borra el lienzo: se vuelve a dibujar antes de que se vea
     this.#frame(0);
     this.wake();
   }
 
-  /** Pone al día los botones de pausa, también los que acaban de llegar a la página. */
   refreshToggles(): void {
     for (const toggle of findAll(document, '[data-motion-toggle]')) {
       toggle.setAttribute('aria-pressed', String(this.#clock.stopped));
@@ -106,12 +97,10 @@ export class Backdrop {
 
 let backdrop: Backdrop | null = null;
 
-/** El fondo de esta página: hay uno solo. */
 export function openBackdrop(): Backdrop {
   if (!backdrop) {
     const moving = document.documentElement.classList.contains('moving');
     backdrop = new Backdrop(find<HTMLCanvasElement>(document, '[data-dust]'), moving);
-    // Si se cambia la preferencia de movimiento con la página abierta, se carga la otra versión
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () =>
       location.reload(),
     );

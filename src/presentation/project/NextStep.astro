@@ -4,7 +4,6 @@ import Device from '@/presentation/components/Device.astro';
 import ProjectName from '@/presentation/components/ProjectName.astro';
 import { projectPath, sectionPath, sections } from '@/presentation/format/routes';
 
-/** Lo que sigue al acabar un proyecto: otro proyecto o, tras el último, la experiencia. */
 interface Props {
   readonly next?: Project | undefined;
 }
@@ -63,7 +62,6 @@ const { next } = Astro.props;
     overflow: clip;
   }
 
-  /* La imagen asoma por abajo: invita a pasar al siguiente */
   .next > :global(.device) {
     align-self: start;
     margin-top: 3rem;
@@ -84,10 +82,6 @@ const { next } = Astro.props;
     line-height: 0.9;
   }
 
-  /*
-   * Sobre la lista, tras el último proyecto se sigue bajando: el portátil se aleja detrás y el título se
-   * queda donde lo recoge la portada.
-   */
   :global(dialog) .ending {
     display: flex;
     flex-direction: column;

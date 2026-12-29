@@ -20,17 +20,12 @@ import type { Moment, Scene } from '@/presentation/motion/timeline';
 import type { Bar } from './bar';
 import type { Gallery } from './gallery';
 
-/** Altos de ventana que dura la bajada hasta la placa. Igual que `--dive` en la sección. */
 const DIVE_SCREENS = 3.6;
-/** En qué momento de la bajada está puesto el título. */
 const TITLE_AT = 0.42;
-/** Dónde se detiene la bajada: con el título puesto y el portátil abierto. Igual que en la sección. */
 const OPEN_AT = 0.68;
-/** En qué momento de la bajada empieza a irse el título. */
 const TITLE_LEAVES_AT = 0.72;
 const LABEL_SIZE = { width: 420, height: 315 };
 
-/** Se sale de la pantalla, se levanta el teclado y se recorre la placa: cada chip es un trabajo. */
 export class ExperienceScene implements Scene {
   readonly section: HTMLElement;
   readonly #stage: Stage;
@@ -40,7 +35,6 @@ export class ExperienceScene implements Scene {
   readonly #jobs: readonly HTMLElement[];
   readonly #labels: readonly Surface[];
   #active = -1;
-  /** El título ya estaba puesto al llegar desde el último proyecto. */
   #titleIsUp = false;
 
   constructor(section: HTMLElement, stage: Stage, gallery: Gallery, bar: Bar) {
@@ -54,10 +48,8 @@ export class ExperienceScene implements Scene {
     for (const label of this.#labels) label.resize(LABEL_SIZE);
   }
 
-  /** Altos de ventana hasta que se lee el título, con el portátil abierto. */
   readonly titleScreens = DIVE_SCREENS * OPEN_AT;
 
-  /** Enseña el título desde el principio y le da el foco. */
   welcome(): void {
     this.#titleIsUp = true;
     this.#title.tabIndex = -1;
@@ -84,7 +76,6 @@ export class ExperienceScene implements Scene {
     this.#title.style.opacity = String(enter * (1 - ramp(progress, TITLE_LEAVES_AT, 0.84)));
     this.#hideLabels();
     this.#activate(-1);
-    // Parado en el título hay sitio arriba: el menú vuelve
     const atTitle = !inSight && progress < TITLE_LEAVES_AT;
     this.#bar.set(take.step >= 3 && take.step < 36 && !atTitle ? 'aside' : 'clear');
   }
@@ -110,7 +101,6 @@ export class ExperienceScene implements Scene {
     this.#bar.set('clear');
   }
 
-  /** El título y una parada por trabajo. */
   rests(total: number): readonly Rest[] {
     const { length } = this.#jobs;
     const jobs = this.#jobs.map(
@@ -129,7 +119,6 @@ export class ExperienceScene implements Scene {
     this.#jobs.forEach((job, position) => job.toggleAttribute('data-active', position === index));
   }
 
-  /** Si cada trabajo cabe en su hueco. */
   fits(height: number): boolean {
     return this.#jobs.every((job) => job.offsetHeight <= height);
   }

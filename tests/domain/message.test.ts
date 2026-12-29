@@ -5,9 +5,9 @@ import { aMessage } from '../builders';
 describe('isValidField', () => {
   it.each([
     ['name', 'Ada'],
-    ['email', ' ada@ejemplo.com '],
-    ['body', 'Hola'],
-  ] as const)('acepta %s con "%s"', (field, value) => {
+    ['email', ' ada@example.com '],
+    ['body', 'Hello'],
+  ] as const)('accepts %s with "%s"', (field, value) => {
     expect(isValidField(field, value)).toBe(true);
   });
 
@@ -17,19 +17,19 @@ describe('isValidField', () => {
     ['email', ''],
     ['email', 'ada@'],
     ['body', '\n '],
-  ] as const)('rechaza %s con "%s"', (field, value) => {
+  ] as const)('rejects %s with "%s"', (field, value) => {
     expect(isValidField(field, value)).toBe(false);
   });
 });
 
 describe('createMessage', () => {
-  it('quita los espacios de los extremos', () => {
-    expect(createMessage(aMessage({ name: ' Ada ', body: '\nHola\n' }))).toEqual(
-      aMessage({ body: 'Hola' }),
+  it('trims the surrounding spaces', () => {
+    expect(createMessage(aMessage({ name: ' Ada ', body: '\nHello\n' }))).toEqual(
+      aMessage({ body: 'Hello' }),
     );
   });
 
-  it('no crea un mensaje a medias', () => {
-    expect(() => createMessage(aMessage({ email: 'ada' }))).toThrow('no es válido: email');
+  it('does not create a partial message', () => {
+    expect(() => createMessage(aMessage({ email: 'ada' }))).toThrow('Invalid message: email');
   });
 });

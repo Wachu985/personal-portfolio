@@ -9,7 +9,7 @@ const repositories = {
 };
 
 describe('getPortfolio', () => {
-  it('reúne el perfil, los proyectos y los trabajos', async () => {
+  it('gathers the profile, the projects and the jobs', async () => {
     expect(await createGetPortfolio(repositories)()).toEqual({
       profile: aProfile(),
       projects: [aProject()],
@@ -17,7 +17,7 @@ describe('getPortfolio', () => {
     });
   });
 
-  it('respeta el orden de los proyectos', async () => {
+  it('keeps the order of the projects', async () => {
     const projects = [aProject({ slug: 'b' }), aProject({ slug: 'a' })];
     const getPortfolio = createGetPortfolio({
       ...repositories,
@@ -27,25 +27,25 @@ describe('getPortfolio', () => {
     expect((await getPortfolio()).projects).toEqual(projects);
   });
 
-  it('pone primero el trabajo más reciente', async () => {
+  it('puts the most recent job first', async () => {
     const jobs = [
-      aJob({ id: 'antiguo', period: { start: 2016 } }),
-      aJob({ id: 'reciente', period: { start: 2024 } }),
+      aJob({ id: 'older', period: { start: 2016 } }),
+      aJob({ id: 'recent', period: { start: 2024 } }),
     ];
     const getPortfolio = createGetPortfolio({
       ...repositories,
       jobs: { findAll: async () => jobs },
     });
 
-    expect((await getPortfolio()).jobs.map(({ id }) => id)).toEqual(['reciente', 'antiguo']);
+    expect((await getPortfolio()).jobs.map(({ id }) => id)).toEqual(['recent', 'older']);
   });
 
-  it('no esconde un fallo al leer el contenido', async () => {
+  it('does not hide a failure to read the content', async () => {
     const getPortfolio = createGetPortfolio({
       ...repositories,
-      projects: { findAll: () => Promise.reject(new Error('archivo roto')) },
+      projects: { findAll: () => Promise.reject(new Error('broken file')) },
     });
 
-    await expect(getPortfolio()).rejects.toThrow('archivo roto');
+    await expect(getPortfolio()).rejects.toThrow('broken file');
   });
 });

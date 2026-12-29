@@ -3,14 +3,12 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-/** Forma de los archivos de `content/`. Si a uno le falta un dato, la web no se genera. */
 const text = z.string().trim().min(1);
 const textBlock = z.strictObject({ title: text, body: text });
 const link = z.strictObject({ label: text, url: text });
-const publicFile = text.refine((path) => existsSync(`public${path}`), 'No está en public/.');
+const publicFile = text.refine((path) => existsSync(`public${path}`), 'Not found in public/.');
 
 const projects = defineCollection({
-  // Una carpeta por proyecto. Su nombre es la dirección del proyecto en la web.
   loader: glob({
     base: './content/projects',
     pattern: '*/project.yaml',

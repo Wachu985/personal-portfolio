@@ -2,11 +2,9 @@ import { find, findAll } from '@/presentation/dom';
 
 export interface ProjectPage {
   readonly title: string;
-  /** Una copia nueva de la cabecera y el contenido de la página. */
   content(): DocumentFragment;
 }
 
-/** Añade los estilos de otra página que falten en esta, y espera a que lleguen. */
 async function adoptStyles(source: Document): Promise<void> {
   const present = new Set(
     findAll(document, 'link[rel="stylesheet"], style').map((style) => style.outerHTML),
@@ -31,7 +29,7 @@ async function adoptStyles(source: Document): Promise<void> {
 
 async function load(path: string): Promise<ProjectPage> {
   const response = await fetch(path);
-  if (!response.ok) throw new Error(`${path} responde ${response.status}`);
+  if (!response.ok) throw new Error(`${path} returned ${response.status}`);
   const page = new DOMParser().parseFromString(await response.text(), 'text/html');
   const content = document.createDocumentFragment();
   content.append(find(page, 'header'), ...find(page, 'main').children);
@@ -42,7 +40,6 @@ async function load(path: string): Promise<ProjectPage> {
   };
 }
 
-/** Páginas de proyecto, tal como se publican. Cada una se pide una vez. */
 export class ProjectPages {
   readonly #pages = new Map<string, Promise<ProjectPage>>();
 
@@ -51,7 +48,6 @@ export class ProjectPages {
     if (known) return known;
     const page = load(path);
     this.#pages.set(path, page);
-    // Un fallo de red no se recuerda: la próxima vez se vuelve a pedir
     page.catch(() => this.#pages.delete(path));
     return page;
   }

@@ -11,7 +11,7 @@ export function sortByOrder<E extends OrderedEntry>(entries: readonly E[]): E[] 
     const previous = sorted[index - 1];
     if (previous?.data.order === entry.data.order) {
       throw new Error(
-        `${fileOf(entry)}: el orden ${entry.data.order} ya lo usa "${previous.id}". Pon otro número en "order".`,
+        `${fileOf(entry)}: order ${entry.data.order} is already used by "${previous.id}". Choose another number for "order".`,
       );
     }
   });

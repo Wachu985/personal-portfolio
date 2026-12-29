@@ -4,10 +4,9 @@ import { describe, expect, it } from 'vitest';
 const eslint = new ESLint();
 const LAYER_RULES = ['no-restricted-imports', 'no-restricted-syntax'];
 
-/** Errores de capas que daría este código si estuviera en ese archivo. */
 async function layerErrors(filePath: string, code: string): Promise<string[]> {
   const [result] = await eslint.lintText(code, { filePath });
-  if (!result) throw new Error(`ESLint no revisa ${filePath}`);
+  if (!result) throw new Error(`ESLint does not check ${filePath}`);
   const broken = result.messages.find(({ fatal }) => fatal);
   if (broken) throw new Error(broken.message);
   return result.messages
@@ -17,7 +16,7 @@ async function layerErrors(filePath: string, code: string): Promise<string[]> {
 
 const from = (path: string) => `import { x } from '${path}';\nexport const y = x;\n`;
 
-describe('una capa no importa lo que no debe', () => {
+describe('a layer does not import what it must not', () => {
   it.each([
     ['src/domain/x.ts', '@/application/ports'],
     ['src/domain/x.ts', '@/infrastructure/content/to-domain'],
@@ -40,33 +39,33 @@ describe('una capa no importa lo que no debe', () => {
     ['src/pages/x.ts', '@/infrastructure/content/to-domain'],
     ['src/pages/x.ts', '@/application/ports'],
     ['src/utils/x.ts', '@/domain/project'],
-  ])('%s no puede usar %s', async (file, path) => {
+  ])('%s cannot use %s', async (file, path) => {
     expect(await layerErrors(file, from(path))).toHaveLength(1);
   });
 
   it.each([
-    ['import de tipos', `import type { X } from '@/infrastructure/x';\nexport type Y = X;\n`],
-    ['reexportación', `export { x } from '@/infrastructure/x';\n`],
-    ['import sin nombre', `import '@/infrastructure/x';\n`],
-    ['import dinámico', `export const x = import('@/infrastructure/x');\n`],
-    ['tipo importado en línea', `export type X = import('@/infrastructure/x').X;\n`],
+    ['a type import', `import type { X } from '@/infrastructure/x';\nexport type Y = X;\n`],
+    ['a re-export', `export { x } from '@/infrastructure/x';\n`],
+    ['a side-effect import', `import '@/infrastructure/x';\n`],
+    ['a dynamic import', `export const x = import('@/infrastructure/x');\n`],
+    ['an inline type import', `export type X = import('@/infrastructure/x').X;\n`],
     ['import.meta.glob', `export const x = import.meta.glob('../infrastructure/*.ts');\n`],
-  ])('tampoco con %s', async (_, code) => {
+  ])('not even with %s', async (_, code) => {
     expect(await layerErrors('src/domain/x.ts', code)).toHaveLength(1);
   });
 
-  it('revisa los datos de un componente .astro', async () => {
+  it('checks the frontmatter of an .astro component', async () => {
     const code = `---\nimport { x } from '@/infrastructure/x';\n---\n\n<p>{x}</p>\n`;
     expect(await layerErrors('src/presentation/components/X.astro', code)).toHaveLength(1);
   });
 
-  it('revisa el <script> de un componente .astro', async () => {
+  it('checks the <script> of an .astro component', async () => {
     const code = `<p>x</p>\n\n<script>\n  import { x } from '@/infrastructure/x';\n  x();\n</script>\n`;
     expect(await layerErrors('src/presentation/components/X.astro', code)).toHaveLength(1);
   });
 });
 
-describe('una capa sí importa lo que le toca', () => {
+describe('a layer imports what it is allowed to', () => {
   it.each([
     ['src/domain/x.ts', './project'],
     ['src/application/x.ts', '@/domain/project'],
@@ -78,7 +77,7 @@ describe('una capa sí importa lo que le toca', () => {
     ['src/presentation/motion/x.ts', './camera'],
     ['src/pages/x.ts', '@/composition/portfolio'],
     ['src/pages/x.ts', '@/domain/project'],
-  ])('%s puede usar %s', async (file, path) => {
+  ])('%s can use %s', async (file, path) => {
     expect(await layerErrors(file, from(path))).toEqual([]);
   });
 });

@@ -5,34 +5,34 @@ import { aProfile } from '../builders';
 const { contact } = aProfile();
 
 describe('createProfile', () => {
-  it('acepta un perfil completo', () => {
+  it('accepts a complete profile', () => {
     expect(createProfile(aProfile())).toEqual(aProfile());
   });
 
-  it.each(['ada', 'ada@', 'ada@ejemplo', 'ada @ejemplo.com'])('rechaza el correo "%s"', (email) => {
+  it.each(['ada', 'ada@', 'ada@example', 'ada @example.com'])('rejects the email "%s"', (email) => {
     expect(() => createProfile(aProfile({ contact: { ...contact, email } }))).toThrow(
-      'no es un correo',
+      'is not an email address',
     );
   });
 
-  it('rechaza un WhatsApp sin el prefijo del país', () => {
+  it('rejects a WhatsApp number without a country code', () => {
     const whatsapp = '020 7946 0958';
     expect(() => createProfile(aProfile({ contact: { ...contact, whatsapp } }))).toThrow(
-      'no es un teléfono con el prefijo del país',
+      'is not a phone number with a country code',
     );
   });
 
-  it.each(['', 'cv.pdf', '/cv/ada', 'https://ejemplo.com/cv.docx'])(
-    'rechaza el currículum "%s"',
+  it.each(['', 'cv.pdf', '/cv/ada', 'https://example.com/cv.docx'])(
+    'rejects the resume "%s"',
     (resume) => {
-      expect(() => createProfile(aProfile({ resume }))).toThrow('no es la dirección de un PDF');
+      expect(() => createProfile(aProfile({ resume }))).toThrow('is not the path to a PDF');
     },
   );
 
-  it('revisa los enlaces a las redes', () => {
+  it('checks the social links', () => {
     const networks = [{ label: 'GitHub', url: 'github.com/ada' }];
     expect(() => createProfile(aProfile({ contact: { ...contact, networks } }))).toThrow(
-      '"GitHub" necesita una dirección',
+      '"GitHub" needs a full https:// address',
     );
   });
 });

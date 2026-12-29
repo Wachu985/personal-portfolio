@@ -1,4 +1,3 @@
-/** Cómo se ve la barra de arriba: sin fondo, con fondo para leer debajo o apartada. */
 export type BarState = 'clear' | 'solid' | 'aside';
 
 export interface Bar {

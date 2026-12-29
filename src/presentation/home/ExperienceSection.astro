@@ -54,7 +54,6 @@ const { id, label } = sections.experience;
     line-height: 0.9;
   }
 
-  /* La placa y los trabajos ocupan la misma celda, uno encima de la otra */
   .stage {
     display: grid;
     grid-template: 'stage' / minmax(0, 1fr);
@@ -65,7 +64,6 @@ const { id, label } = sections.experience;
     grid-area: stage;
   }
 
-  /* La placa se queda quieta detrás mientras pasan los trabajos */
   .board {
     position: sticky;
     top: 0;
@@ -80,7 +78,6 @@ const { id, label } = sections.experience;
     object-fit: cover;
   }
 
-  /* Se apaga hacia los bordes y bajo el texto */
   .board::after {
     content: '';
     position: absolute;
@@ -100,12 +97,10 @@ const { id, label } = sections.experience;
     list-style: none;
   }
 
-  /* El nombre que cada trabajo lleva grabado en su chip */
   .label {
     display: none;
   }
 
-  /* En vertical la placa va arriba y los trabajos debajo, sobre negro */
   @media (max-aspect-ratio: 1), (max-width: 56.24em) {
     .stage {
       display: block;
@@ -133,10 +128,6 @@ const { id, label } = sections.experience;
     }
   }
 
-  /*
-   * En el recorrido se baja hasta la placa y cada trabajo está en un chip. El alto es la bajada más un tramo
-   * por trabajo. Un enlace lleva al título, con el portátil ya abierto.
-   */
   :global(.journey) section {
     --dive: 360vh;
 
@@ -154,7 +145,6 @@ const { id, label } = sections.experience;
     pointer-events: none;
   }
 
-  /* Al bajar desde el último proyecto, el título lo pone su ficha */
   :global(.journey [data-viewing]) h2 {
     visibility: hidden;
   }
@@ -185,7 +175,6 @@ const { id, label } = sections.experience;
     color: #8d9096;
   }
 
-  /* Sombra bajo el texto del trabajo que se mira */
   :global(.journey) .stage::before {
     content: '';
     position: fixed;

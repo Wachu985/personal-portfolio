@@ -42,7 +42,6 @@ const [mainLink] = project.links;
 </article>
 
 <style>
-  /* La foto y el texto de cada tarjeta comparten filas con las de al lado */
   article {
     --device-width: 14rem;
     --device-landscape-width: 24rem;
@@ -69,7 +68,6 @@ const [mainLink] = project.links;
     text-decoration: none;
   }
 
-  /* Toda la tarjeta se puede pulsar */
   .open::after {
     content: '';
     position: absolute;
@@ -133,7 +131,6 @@ const [mainLink] = project.links;
     }
   }
 
-  /* En el recorrido, el texto va al lado de la foto; en vertical, debajo */
   :global(.journey) article {
     --device-width: initial;
     --device-height: min(66svh, 42rem);
@@ -165,7 +162,6 @@ const [mainLink] = project.links;
     }
   }
 
-  /* En un móvil bajo no cabe todo: el resumen se lee en la página del proyecto */
   @media (max-aspect-ratio: 1) and (max-height: 700px) {
     :global(.journey) article {
       --device-height: 40svh;

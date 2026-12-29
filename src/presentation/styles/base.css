@@ -61,7 +61,6 @@ textarea {
   outline-offset: 4px;
 }
 
-/* La acción principal de una pantalla */
 .button {
   display: inline-flex;
   align-items: center;
@@ -77,14 +76,12 @@ textarea {
   cursor: pointer;
 }
 
-/* La segunda acción, al lado de la principal */
 .button.quiet {
   border: 1px solid var(--color-field-line);
   background: var(--color-background);
   color: var(--color-text);
 }
 
-/* En pantallas táctiles se quedaría puesto después de tocar */
 @media (hover: hover) {
   .button:hover {
     background: #fff;
@@ -104,7 +101,6 @@ textarea {
   opacity: 0.5;
 }
 
-/* Lo que está escondido o lejos en el recorrido no se puede pulsar */
 [data-away],
 [data-away] * {
   pointer-events: none !important;

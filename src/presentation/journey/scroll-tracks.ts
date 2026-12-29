@@ -1,27 +1,19 @@
 import type { Rest } from '@/presentation/motion/rests';
 import { restAt } from '@/presentation/motion/rests';
 
-/** Algo que se recorre de parada en parada: la página o la ficha que hay encima. */
 export interface Track {
-  /** Posición del scroll. */
   top: number;
-  /** Las paradas, en píxeles de scroll. */
   readonly rests: readonly Rest[];
-  /** Altos de ventana de animación por cada uno de scroll. */
   readonly pace: number;
-  /** Va a empezar un gesto. */
   prepare(): void;
-  /** El gesto sale hacia otra parada. */
   depart(): void;
 }
 
-/** Lo que hace falta saber del recorrido para ir de parada en parada. */
 export interface Stops {
   readonly running: boolean;
   readonly rests: readonly Rest[];
 }
 
-/** La portada. */
 export class PageTrack implements Track {
   readonly pace = 1;
   readonly #stops: Stops;
@@ -42,26 +34,17 @@ export class PageTrack implements Track {
     return this.#stops.rests;
   }
 
-  prepare(): void {
-    // La portada siempre está lista
-  }
+  prepare(): void {}
 
-  depart(): void {
-    // La portada siempre está lista
-  }
+  depart(): void {}
 }
 
-/**
- * La ficha de un proyecto: se lee con el scroll normal. Tras el último proyecto hay un final que baja hasta
- * la experiencia. Mientras se lee está recogido, y así la inercia del scroll no entra en él.
- */
 export class ViewerTrack implements Track {
   readonly pace = 2.4;
   readonly #dialog: HTMLDialogElement;
 
   constructor(dialog: HTMLDialogElement) {
     this.#dialog = dialog;
-    // Con el teclado se puede llegar al enlace del final
     dialog.addEventListener('focusin', ({ target }) => {
       if (target instanceof Node && this.#ending?.contains(target)) this.depart();
     });

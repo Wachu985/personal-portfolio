@@ -7,7 +7,6 @@ type Control = HTMLInputElement | HTMLTextAreaElement;
 
 const FIELDS: readonly MessageField[] = ['name', 'email', 'body'];
 
-/** Avisa de los errores junto a cada campo y entrega el mensaje cuando está completo. */
 export function enhanceContactForm(form: HTMLFormElement, send: SendMessage): void {
   const status = find<HTMLElement>(form, '[role="status"]');
   const button = find<HTMLButtonElement>(form, 'button[type="submit"]');
@@ -27,7 +26,6 @@ export function enhanceContactForm(form: HTMLFormElement, send: SendMessage): vo
 
   form.noValidate = true;
   for (const item of controls) {
-    // Un campo vacío no molesta hasta que se intenta enviar; uno con error se revisa al corregirlo
     item.control.addEventListener('blur', () => item.control.value && check(item));
     item.control.addEventListener('input', () => item.control.ariaInvalid && check(item));
   }

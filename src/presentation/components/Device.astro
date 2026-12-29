@@ -3,11 +3,9 @@ import { Image } from 'astro:assets';
 import type { ImageFile } from '@/domain/picture';
 import { isLandscape } from '@/domain/picture';
 
-/** Una captura dentro de su aparato: móvil si es vertical, pantalla si es apaisada. */
 interface Props {
   readonly file: ImageFile;
   readonly alt: string;
-  /** Ancho que ocupa en pantalla, para descargar la imagen justa. */
   readonly sizes: string;
   readonly priority?: boolean;
 }
@@ -29,7 +27,6 @@ const { file, alt, sizes, priority = false } = Astro.props;
 </span>
 
 <style>
-  /* Quien lo usa decide el ancho o el alto con --device-(landscape-)width o -height. Si no cabe, encoge sin deformarse */
   .device {
     --frame: 0.55rem;
     --screen: var(--device-width, calc(var(--device-height) * var(--ratio)));

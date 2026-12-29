@@ -1,16 +1,21 @@
 ---
+import { publicPath } from '@/presentation/format/routes';
 import Icon from './Icon.astro';
 
 interface Props {
   readonly file: string;
-  /** Para una barra: ocupa poco y destaca menos que el botón. */
   readonly compact?: boolean;
 }
 
 const { file, compact = false } = Astro.props;
 ---
 
-<a class:list={compact ? 'compact' : 'button'} href={file} type="application/pdf" download>
+<a
+  class:list={compact ? 'compact' : 'button'}
+  href={publicPath(file)}
+  type="application/pdf"
+  download
+>
   {!compact && <Icon name="download" />}
   <span>
     <span class={compact ? 'visually-hidden' : 'verb'}>{'Download '}</span>Curriculum
@@ -18,7 +23,6 @@ const { file, compact = false } = Astro.props;
 </a>
 
 <style>
-  /* Los dos botones van en una fila: en un móvil el dibujo ya dice que se descarga */
   @media (max-width: 30em) {
     .verb {
       position: absolute;
@@ -29,7 +33,6 @@ const { file, compact = false } = Astro.props;
     }
   }
 
-  /* El marco es más bajo que la zona que se puede pulsar */
   .compact {
     position: relative;
     display: inline-flex;

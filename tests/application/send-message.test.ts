@@ -14,20 +14,20 @@ function aMailbox() {
 }
 
 describe('createSendMessage', () => {
-  it('entrega el mensaje limpio al buzón', async () => {
+  it('delivers the trimmed message to the mailbox', async () => {
     const mailbox = aMailbox();
     await createSendMessage(mailbox)(aMessage({ name: ' Ada ' }));
     expect(mailbox.delivered).toEqual([aMessage()]);
   });
 
-  it('no entrega un mensaje incompleto', async () => {
+  it('does not deliver an incomplete message', async () => {
     const mailbox = aMailbox();
     await expect(createSendMessage(mailbox)(aMessage({ body: '' }))).rejects.toThrow('body');
     expect(mailbox.delivered).toEqual([]);
   });
 
-  it('avisa si el buzón falla', async () => {
-    const mailbox = { deliver: () => Promise.reject(new Error('sin conexión')) };
-    await expect(createSendMessage(mailbox)(aMessage())).rejects.toThrow('sin conexión');
+  it('reports a mailbox failure', async () => {
+    const mailbox = { deliver: () => Promise.reject(new Error('no connection')) };
+    await expect(createSendMessage(mailbox)(aMessage())).rejects.toThrow('no connection');
   });
 });

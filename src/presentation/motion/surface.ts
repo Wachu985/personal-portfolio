@@ -1,13 +1,8 @@
 import type { Quad, View } from './geometry';
 import { perspectiveMatrix } from './geometry';
 
-/** Si se ve más pequeño que esto, está lejos: sus enlaces serían diminutos y no se pueden pulsar. */
 const CLOSE_ENOUGH = 0.97;
 
-/**
- * Un trozo de la página colocado sobre el portátil con la misma perspectiva que la imagen. Escondido
- * sigue en su sitio para el teclado y los lectores de pantalla: solo es transparente.
- */
 export class Surface {
   readonly element: HTMLElement;
   #size: View = { width: 1, height: 1 };
@@ -44,7 +39,6 @@ export class Surface {
     this.element.setAttribute('data-away', '');
   }
 
-  /** Quita todo lo que ha puesto. */
   release(): void {
     this.element.removeAttribute('style');
     this.element.removeAttribute('data-away');

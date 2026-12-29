@@ -1,5 +1,4 @@
 ---
-// Una página por cada carpeta de content/projects
 import { getPortfolio } from '@/composition/portfolio';
 import type { Project } from '@/domain/project';
 import BaseLayout from '@/presentation/layouts/BaseLayout.astro';
@@ -32,7 +31,6 @@ const { project, next, author, resume } = Astro.props;
 </BaseLayout>
 
 <script>
-  // Si se recarga una ficha abierta sobre la portada, Atrás solo cambia la dirección: hay que cargar la página
   const { pathname } = location;
   addEventListener('popstate', () => {
     if (location.pathname !== pathname) location.reload();

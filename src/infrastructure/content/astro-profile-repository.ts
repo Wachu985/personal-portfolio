@@ -6,7 +6,7 @@ import { toDomain } from './to-domain';
 export const astroProfileRepository: ProfileRepository = {
   async get() {
     const entry = await getEntry('profile', 'profile');
-    if (!entry) throw new Error('Falta el archivo content/profile.yaml.');
+    if (!entry) throw new Error('The file content/profile.yaml is missing.');
     return toDomain(entry, ({ data }) => createProfile(data));
   },
 };

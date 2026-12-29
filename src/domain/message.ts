@@ -1,6 +1,5 @@
 import { isEmail } from './email';
 
-/** Lo que alguien escribe desde la web. */
 export interface Message {
   readonly name: string;
   readonly email: string;
@@ -25,7 +24,7 @@ export function createMessage(draft: Message): Message {
     body: draft.body.trim(),
   };
   for (const field of ['name', 'email', 'body'] as const) {
-    if (!isValidField(field, message[field])) throw new Error(`El mensaje no es válido: ${field}.`);
+    if (!isValidField(field, message[field])) throw new Error(`Invalid message: ${field}.`);
   }
   return message;
 }

@@ -8,16 +8,16 @@ const entry = (id: string, order: number) => ({
 });
 
 describe('sortByOrder', () => {
-  it('ordena sin tocar la lista original y admite huecos entre números', () => {
+  it('sorts without touching the original list and allows gaps between numbers', () => {
     const entries = [entry('c', 20), entry('a', 5), entry('b', 10)];
 
     expect(sortByOrder(entries).map(({ id }) => id)).toEqual(['a', 'b', 'c']);
     expect(entries.map(({ id }) => id)).toEqual(['c', 'a', 'b']);
   });
 
-  it('avisa si dos archivos tienen el mismo número', () => {
+  it('reports two files with the same number', () => {
     expect(() => sortByOrder([entry('a', 10), entry('b', 10)])).toThrow(
-      'content/b.yaml: el orden 10 ya lo usa "a"',
+      'content/b.yaml: order 10 is already used by "a"',
     );
   });
 });

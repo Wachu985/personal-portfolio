@@ -7,7 +7,6 @@ import type { JobRepository, ProfileRepository, ProjectRepository } from './port
 export interface Portfolio {
   readonly profile: Profile;
   readonly projects: readonly Project[];
-  /** Del más reciente al más antiguo. */
   readonly jobs: readonly Job[];
 }
 
@@ -19,7 +18,6 @@ interface Dependencies {
   readonly jobs: JobRepository;
 }
 
-/** Caso de uso: todo lo que enseña la web. */
 export function createGetPortfolio(repositories: Dependencies): GetPortfolio {
   return async () => {
     const [profile, projects, jobs] = await Promise.all([

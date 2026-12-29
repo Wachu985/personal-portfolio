@@ -3,24 +3,28 @@ import { createProject } from '@/domain/project';
 import { aProject } from '../builders';
 
 describe('createProject', () => {
-  it('acepta un proyecto completo', () => {
+  it('accepts a complete project', () => {
     expect(createProject(aProject())).toEqual(aProject());
   });
 
-  it.each(['Video Downloader', 'vídeo', 'a--b', '-a', ''])('rechaza la dirección "%s"', (slug) => {
-    expect(() => createProject(aProject({ slug }))).toThrow('no sirve como dirección');
+  it.each(['Video Downloader', 'café', 'a--b', '-a', ''])('rejects the slug "%s"', (slug) => {
+    expect(() => createProject(aProject({ slug }))).toThrow('is not a valid slug');
   });
 
-  it('pide al menos una tecnología', () => {
-    expect(() => createProject(aProject({ technologies: [] }))).toThrow('al menos una tecnología');
+  it('requires at least one technology', () => {
+    expect(() => createProject(aProject({ technologies: [] }))).toThrow('at least one technology');
   });
 
-  it('pide al menos un apartado', () => {
-    expect(() => createProject(aProject({ sections: [] }))).toThrow('al menos un apartado');
+  it('requires at least one section', () => {
+    expect(() => createProject(aProject({ sections: [] }))).toThrow(
+      'at least one entry in "sections"',
+    );
   });
 
-  it('revisa sus enlaces', () => {
-    const links = [{ label: 'Código', url: 'github.com/ada' }];
-    expect(() => createProject(aProject({ links }))).toThrow('"Código" necesita una dirección');
+  it('checks its links', () => {
+    const links = [{ label: 'Code', url: 'github.com/ada' }];
+    expect(() => createProject(aProject({ links }))).toThrow(
+      '"Code" needs a full https:// address',
+    );
   });
 });

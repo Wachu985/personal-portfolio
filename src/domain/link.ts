@@ -5,7 +5,7 @@ export interface Link {
 
 export function createLink(link: Link): Link {
   if (!URL.canParse(link.url) || new URL(link.url).protocol !== 'https:') {
-    throw new Error(`El enlace "${link.label}" necesita una dirección completa con https://.`);
+    throw new Error(`The link "${link.label}" needs a full https:// address.`);
   }
   return link;
 }

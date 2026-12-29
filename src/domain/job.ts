@@ -7,17 +7,16 @@ export interface Job {
   readonly role: string;
   readonly period: Period;
   readonly place: string;
-  /** Lenguajes principales, del más usado al menos usado. */
   readonly languages: readonly string[];
   readonly achievements: readonly TextBlock[];
 }
 
 export function createJob(job: Job): Job {
   if (job.languages.length === 0) {
-    throw new Error(`El trabajo en "${job.company}" necesita al menos un lenguaje.`);
+    throw new Error(`The job at "${job.company}" needs at least one language.`);
   }
   if (job.achievements.length === 0) {
-    throw new Error(`El trabajo en "${job.company}" necesita al menos un logro en "achievements".`);
+    throw new Error(`The job at "${job.company}" needs at least one entry in "achievements".`);
   }
   return job;
 }

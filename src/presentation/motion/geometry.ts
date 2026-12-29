@@ -12,7 +12,6 @@ export interface Box extends View {
 
 export type Point = readonly [number, number];
 
-/** Esquinas en el sentido del reloj, desde arriba a la izquierda. */
 export type Quad = readonly [Point, Point, Point, Point];
 
 export const isPortrait = ({ width, height }: View): boolean => width < height;
@@ -31,7 +30,6 @@ export const mixBox = (from: Box, to: Box, amount: number): Box => ({
   height: mix(from.height, to.height, amount),
 });
 
-/** `matrix3d` que coloca un rectángulo sobre cuatro esquinas, con su perspectiva. */
 export function perspectiveMatrix({ width, height }: View, quad: Quad): string {
   const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = quad;
   const dx1 = x1 - x2;
@@ -55,7 +53,6 @@ export function perspectiveMatrix({ width, height }: View, quad: Quad): string {
     .join(',')})`;
 }
 
-/** Rodea una nube de puntos con el polígono convexo más pequeño. */
 export function convexHull(points: readonly Point[]): Point[] {
   if (points.length < 3) return [];
   const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);

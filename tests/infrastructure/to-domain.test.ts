@@ -3,15 +3,15 @@ import { toDomain } from '@/infrastructure/content/to-domain';
 
 const entry = { id: 'a', filePath: 'content/a.yaml' };
 const fail = () => {
-  throw new Error('falta un lenguaje');
+  throw new Error('a language is missing');
 };
 
 describe('toDomain', () => {
-  it('devuelve lo convertido', () => {
+  it('returns the converted value', () => {
     expect(toDomain(entry, ({ id }) => id.toUpperCase())).toBe('A');
   });
 
-  it('dice en qué archivo se incumple una regla', () => {
-    expect(() => toDomain(entry, fail)).toThrow('content/a.yaml: falta un lenguaje');
+  it('names the file that breaks a rule', () => {
+    expect(() => toDomain(entry, fail)).toThrow('content/a.yaml: a language is missing');
   });
 });

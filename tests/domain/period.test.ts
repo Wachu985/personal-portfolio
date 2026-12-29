@@ -2,21 +2,21 @@ import { describe, expect, it } from 'vitest';
 import { compareByMostRecent, createPeriod } from '@/domain/period';
 
 describe('createPeriod', () => {
-  it('sin año final, el trabajo sigue en marcha', () => {
+  it('without an end year, the job is ongoing', () => {
     expect(createPeriod(2024)).toEqual({ start: 2024 });
   });
 
-  it('admite un trabajo que empieza y acaba el mismo año', () => {
+  it('allows a job that starts and ends in the same year', () => {
     expect(createPeriod(2023, 2023)).toEqual({ start: 2023, end: 2023 });
   });
 
-  it('rechaza un final anterior al principio', () => {
-    expect(() => createPeriod(2024, 2023)).toThrow('acaba en 2023, antes de empezar en 2024');
+  it('rejects an end before the start', () => {
+    expect(() => createPeriod(2024, 2023)).toThrow('ends in 2023, before it starts in 2024');
   });
 });
 
 describe('compareByMostRecent', () => {
-  it('pone primero lo que empezó más tarde y, si coincide, lo que sigue en marcha', () => {
+  it('puts the latest start first and, on a tie, the ongoing one', () => {
     const periods = [{ start: 2016 }, { start: 2023, end: 2024 }, { start: 2023 }, { start: 2024 }];
 
     expect(periods.toSorted(compareByMostRecent)).toEqual([

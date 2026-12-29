@@ -1,18 +1,12 @@
-/**
- * Un sitio en el que el recorrido se detiene, como posición del scroll. Casi todos son un punto. Si `from` y
- * `to` son distintos, entre los dos se baja con el scroll normal.
- */
 export interface Rest {
   readonly from: number;
   readonly to: number;
 }
 
-/** Hacia dónde se mueve la página: 1 es bajar. */
 export type Direction = 1 | -1;
 
 export const restAt = (position: number): Rest => ({ from: position, to: position });
 
-/** Paradas para leer algo que no cabe, repartidas entre dos puntos. `pages` es lo que sobra, en pantallas. */
 export function restsToRead(from: number, to: number, pages: number): readonly Rest[] {
   const steps = Math.ceil(pages);
   return Array.from({ length: steps + 1 }, (_, step) =>
@@ -20,7 +14,6 @@ export function restsToRead(from: number, to: number, pages: number): readonly R
   );
 }
 
-/** El tramo de scroll normal en el que se está, si en esa dirección queda más sitio que `edge`. */
 export function freeStretch(
   rests: readonly Rest[],
   position: number,
@@ -35,10 +28,6 @@ export function freeStretch(
   return room > edge ? inside : null;
 }
 
-/**
- * La parada siguiente en esa dirección, o `null` si no hay más. Las que quedan a menos de `near` se saltan:
- * ya se está viendo lo mismo. Un tramo de scroll normal no se salta nunca.
- */
 export function nextRest(
   rests: readonly Rest[],
   position: number,
@@ -53,6 +42,5 @@ export function nextRest(
   return index < 0 ? null : index;
 }
 
-/** Por dónde se entra en una parada. */
 export const entryOf = ({ from, to }: Rest, direction: Direction): number =>
   direction > 0 ? from : to;

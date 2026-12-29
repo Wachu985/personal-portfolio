@@ -16,9 +16,7 @@ import { ProjectsScene } from './projects-scene';
 import { SkillsScene } from './skills-scene';
 
 const LIVE_CLASS = 'journey';
-/** Alto que ocupa la barra de arriba, en píxeles. */
 const BAR_HEIGHT = 64;
-/** En vertical, el trabajo comparte la ventana con su chip. */
 const PORTRAIT_SHARE = 0.7;
 
 export interface JourneyParts {
@@ -30,10 +28,6 @@ export interface JourneyParts {
 
 const goTo = (top: number): void => scrollTo({ top, behavior: 'instant' });
 
-/**
- * El recorrido de la portada en un solo plano: el portátil se abre, se entra en la pantalla, se recorre la
- * placa y al final se cierra. Si algo no cabe en la ventana, se queda la versión quieta.
- */
 export class Journey implements Director {
   readonly #root: HTMLElement;
   readonly #backdrop: Backdrop;
@@ -74,12 +68,10 @@ export class Journey implements Director {
     ]);
   }
 
-  /** Si se ve el recorrido y no la versión quieta. */
   get running(): boolean {
     return this.#running;
   }
 
-  /** Dónde se detiene el recorrido, en píxeles de scroll. */
   get rests(): readonly Rest[] {
     return this.#timeline.rests;
   }
@@ -101,7 +93,6 @@ export class Journey implements Director {
     this.#skills.resize();
     this.#contact.resize(view);
     this.#timeline.measure(view);
-    // Al cambiar el tamaño de la ventana se sigue viendo lo mismo
     if (place) goTo(this.#timeline.scrollAt(place.scene, place.progress));
   }
 
@@ -119,7 +110,6 @@ export class Journey implements Director {
     return this.#gallery.fits(free) && this.#experience.fits(jobSpace);
   }
 
-  /** Vuelve a la versión quieta y lo deja todo como estaba. */
   #rest(): void {
     this.#running = false;
     this.#timeline.stop();
@@ -135,13 +125,11 @@ export class Journey implements Director {
     for (const part of parts) part.release();
   }
 
-  /** Lleva la página hasta dejar un proyecto en el centro. */
   revealProject(item: HTMLElement): void {
     if (this.#running) goTo(this.#scrollOfProject(item));
     else item.scrollIntoView({ block: 'center' });
   }
 
-  /** Vuelve a un proyecto si la página se ha salido de la lista o se ha alejado más de una ventana. */
   holdProject(item: HTMLElement): void {
     if (!this.#running) return;
     const top = this.#scrollOfProject(item);
@@ -153,7 +141,6 @@ export class Journey implements Director {
     return this.#timeline.scrollAt(this.#projects, this.#projects.progressAt(item));
   }
 
-  /** Enseña un campo o un aviso del contacto si ha quedado fuera de la vista. */
   revealInContact(element: HTMLElement): void {
     if (!this.#running) return;
     const now = this.#timeline.progressOf(this.#contact);
@@ -161,12 +148,10 @@ export class Journey implements Director {
     if (progress !== null) goTo(this.#timeline.scrollAt(this.#contact, progress));
   }
 
-  /** Cuánto se ve la lista de proyectos, de 0 a 1. */
   fadeProjects(visible: number): void {
     this.#gallery.fade(visible);
   }
 
-  /** Baja desde el último proyecto (0) hasta el título de la experiencia (1). */
   descend(progress: number): void {
     const { lastItem } = this.#gallery;
     if (!lastItem) return;
@@ -174,7 +159,6 @@ export class Journey implements Director {
     this.#gallery.fade(ramp(progress, 0.35, 0.6));
   }
 
-  /** Acaba la bajada: el título de la experiencia recoge a quien llega. */
   land(): void {
     this.#experience.welcome();
     goTo(this.#scrollOfTitle());
@@ -184,14 +168,12 @@ export class Journey implements Director {
     return this.#timeline.scrollAtScreens(this.#experience, this.#experience.titleScreens);
   }
 
-  /** El contacto ha cambiado de tamaño. */
   measureContact(): void {
     if (!this.#running) return;
     this.#contact.resize(this.#view);
     this.#backdrop.wake();
   }
 
-  /** Vuelve a medirlo todo porque el contenido ha cambiado de tamaño. */
   remeasure(): void {
     this.#backdrop.measure(true);
   }

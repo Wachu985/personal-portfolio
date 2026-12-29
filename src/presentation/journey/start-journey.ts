@@ -1,5 +1,6 @@
 import { openBackdrop } from '@/presentation/backdrop/backdrop';
 import { find, findAll } from '@/presentation/dom';
+import { publicPath } from '@/presentation/format/routes';
 import type { FrameUrl } from '@/presentation/motion/stage';
 import { Stage } from '@/presentation/motion/stage';
 import { ProjectPages } from '@/presentation/viewer/project-pages';
@@ -11,13 +12,12 @@ import { SectionScroll } from './section-scroll';
 
 const SMALL_SCREEN = '(max-width: 43.74em)';
 
-/** En una pantalla pequeña bastan los fotogramas pequeños. */
 const frameUrl = (): FrameUrl => {
   const folder = matchMedia(SMALL_SCREEN).matches ? 960 : 1280;
-  return (shot, index) => `/scene/${folder}/${shot}-${String(index).padStart(3, '0')}.webp`;
+  return (shot, index) =>
+    publicPath(`/scene/${folder}/${shot}-${String(index).padStart(3, '0')}.webp`);
 };
 
-/** Lo que ya se ve va primero; el resto de la película y las fotos, cuando la página ha cargado. */
 function loadTheRest(stage: Stage, root: HTMLElement): void {
   const load = (): void => {
     stage.load('dive', 'board', 'retreat');
@@ -27,13 +27,11 @@ function loadTheRest(stage: Stage, root: HTMLElement): void {
   else addEventListener('load', load, { once: true });
 }
 
-/** El foco y las direcciones con # llevan a su sitio, aunque lo que se busca no esté en el flujo normal. */
 function followFocusAndLinks(journey: Journey, root: HTMLElement): void {
   const sheet = find(root, '[data-sheet]');
   sheet.addEventListener('focusin', ({ target }) => {
     if (target instanceof HTMLElement) journey.revealInContact(target.closest('p') ?? target);
   });
-  // Los avisos del formulario lo hacen crecer
   new ResizeObserver(() => journey.measureContact()).observe(sheet);
   const followHash = (): void => {
     const item = document.getElementById(location.hash.slice(1))?.closest<HTMLElement>('li');
@@ -43,7 +41,6 @@ function followFocusAndLinks(journey: Journey, root: HTMLElement): void {
   followHash();
 }
 
-/** Abre los proyectos encima de la lista. Sus páginas se piden cuando se acercan a la vista. */
 function openProjectsInPlace(
   journey: Journey,
   root: HTMLElement,
@@ -64,7 +61,6 @@ function openProjectsInPlace(
   for (const link of findAll(rail, '[data-project-link]')) nearby.observe(link);
 }
 
-/** Pone en marcha el recorrido de la portada. Sin movimiento no hace nada y queda la versión quieta. */
 export function startJourney(): void {
   const root = document.documentElement;
   if (!root.classList.contains('journey')) return;
@@ -76,7 +72,6 @@ export function startJourney(): void {
   stage.load('open');
   backdrop.direct(journey);
   addEventListener('scroll', () => backdrop.wake(), { passive: true });
-  // La letra, al llegar, cambia lo que mide cada parte
   void document.fonts.ready.then(() => journey.remeasure());
   followFocusAndLinks(journey, root);
   const viewer = find<HTMLDialogElement>(root, '[data-viewer]');

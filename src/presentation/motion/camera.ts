@@ -3,16 +3,8 @@ import { CHIPS, FULLY_OPEN, HINGE, LID_CENTER } from './measures';
 import type { Vector } from './vector';
 import { cross, dot, mixVector, normalize, subtract } from './vector';
 
-/*
- * El portátil y la cámara en tres dimensiones, con las mismas cuentas que calcularon los fotogramas.
- * Así se sabe en cada instante dónde caen la tapa, la pantalla y los chips, y qué tapa el portátil.
- * Las medidas van en metros.
- */
-
-/** Tomas de la película: se abre, se entra hasta la placa, se recorre y se aleja. */
 export type Shot = 'open' | 'dive' | 'board' | 'retreat';
 
-/** Pasos de cámara de cada toma. */
 export const SHOT_STEPS: Readonly<Record<Shot, number>> = {
   open: 35,
   dive: 39,
@@ -20,23 +12,18 @@ export const SHOT_STEPS: Readonly<Record<Shot, number>> = {
   retreat: 11,
 };
 
-/** Un punto de la película. */
 export interface Take {
   readonly shot: Shot;
   readonly step: number;
 }
 
-/** Postura del portátil y de la cámara en un instante. */
 export interface Pose {
-  /** Grados de apertura de la tapa. */
   readonly opening: number;
-  /** Altura a la que flota el teclado. */
   readonly lift: number;
   readonly position: Vector;
   readonly target: Vector;
 }
 
-/** Lleva un punto del espacio a la imagen: x, y (0 a 1) y distancia a la cámara. */
 export type Lens = (point: Vector) => Vector;
 
 const DEGREE = Math.PI / 180;
@@ -60,7 +47,6 @@ const SCREEN_CENTER: Vector = [
 ];
 const ABOVE_LID: Aim = { position: [0, 0.6, 0.1], target: [0, 0, 0] };
 const IN_FRONT: Aim = { position: [0, 0.23, 0.66], target: [0, 0.085, -0.07] };
-/** Justo delante de la pantalla: la llena entera. */
 const INSIDE_SCREEN: Aim = {
   position: [
     0,
@@ -122,10 +108,8 @@ const poses: Readonly<Record<Shot, (progress: number) => Pose>> = {
 
 export const poseAt = ({ shot, step }: Take): Pose => poses[shot](step / SHOT_STEPS[shot]);
 
-/** Con la cámara dentro de la pantalla, donde se leen los proyectos. */
 export const READING_POSE = poseAt({ shot: 'open', step: SHOT_STEPS.open });
 
-/** La placa entera a la vista, con el teclado ya apartado. Por aquí se pasa de una toma a otra. */
 export const ABOVE_BOARD: Take = { shot: 'dive', step: 26 };
 
 export function lensOf({ position, target }: Pose): Lens {

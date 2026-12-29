@@ -1,8 +1,6 @@
 import type { Take } from '@/presentation/motion/camera';
 import type { Quad } from '@/presentation/motion/geometry';
 
-/* Esquinas que apuntó el programa que dibujó los fotogramas (Three.js), de 0 a 1 en la imagen. */
-
 export const RENDERED_SCREENS: readonly { take: Take; quad: Quad }[] = [
   {
     take: { shot: 'open', step: 0 },

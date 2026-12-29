@@ -4,45 +4,35 @@ import { flyFrom, flyTo, rise, vanish } from './flight';
 import type { ProjectList } from './project-list';
 import type { ProjectPages } from './project-pages';
 
-/** Estado del historial con una ficha abierta: la entrada anterior es siempre la lista. */
 const VIEWER_STATE = { viewer: true };
 const isViewerEntry = (): boolean =>
   Boolean((history.state as { viewer?: boolean } | null)?.viewer);
 
-/** Si la página tarda más que esto, se va a ella y el navegador enseña que está cargando. */
 const PATIENCE = 1200;
 
 async function inTime<Value>(promise: Promise<Value>): Promise<Value> {
   let timer = 0;
   const tooLate = new Promise<never>((_, reject) => {
-    timer = window.setTimeout(() => reject(new Error('Tarda demasiado')), PATIENCE);
+    timer = window.setTimeout(() => reject(new Error('The page took too long to load')), PATIENCE);
   });
   return Promise.race([promise, tooLate]).finally(() => clearTimeout(timer));
 }
 
-/** Un clic normal. Con otra tecla o botón, manda el navegador: abre otra pestaña, por ejemplo. */
 const isPlainClick = (event: MouseEvent): boolean =>
   !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 
-/**
- * Abre la página de un proyecto encima de la lista. Su foto vuela desde la lista y, al volver, regresa. La
- * dirección cambia como en una visita normal. Al final del último proyecto, se sigue bajando y la portada
- * continúa por la experiencia.
- */
 export class ProjectViewer {
   readonly #dialog: HTMLDialogElement;
   readonly #pages: ProjectPages;
   readonly #list: ProjectList;
   readonly #onContent: () => void;
   readonly #homeTitle = document.title;
-  /** Dirección del proyecto abierto. */
   #path: string | null = null;
   #hidden: HTMLElement | null = null;
   #leaving = false;
   #descent = 0;
   #usesKeyboard = false;
 
-  /** `onContent` avisa de que ha entrado contenido nuevo en la página. */
   constructor(
     dialog: HTMLDialogElement,
     pages: ProjectPages,
@@ -60,7 +50,6 @@ export class ProjectViewer {
       this.#leave();
     });
     dialog.addEventListener('scroll', () => this.#descend(), { passive: true });
-    // Un gesto empezado justo antes de abrir la ficha seguiría moviendo la lista, que ya no se ve
     addEventListener('touchmove', (event) => this.#stopOutside(event), { passive: false });
     addEventListener('scroll', () => this.#holdList(), { passive: true });
     addEventListener('popstate', () => void this.#followAddress());
@@ -71,7 +60,6 @@ export class ProjectViewer {
     if (!isPlainClick(event) || !(event.target instanceof Element)) return;
     const link = event.target.closest('a');
     if (!link) return;
-    // Un enlace activado con Intro llega como un clic sin pulsaciones
     this.#usesKeyboard = event.detail === 0;
     if (link.matches('[data-project-link]') && this.#list.ready) {
       event.preventDefault();
@@ -85,7 +73,6 @@ export class ProjectViewer {
     }
   }
 
-  /** Abre el proyecto de un enlace, de la lista o de la ficha que ya está abierta. */
   async #visit(link: HTMLAnchorElement): Promise<void> {
     if (this.#leaving) return;
     const path = link.pathname;
@@ -99,7 +86,6 @@ export class ProjectViewer {
     if (this.#leaving || (this.#path !== null) !== isNext) return;
     if (isNext) history.replaceState(VIEWER_STATE, '', path);
     else {
-      // Al volver no debe moverse el scroll: la foto regresa al punto del que salió
       history.scrollRestoration = 'manual';
       history.pushState(VIEWER_STATE, '', path);
     }
@@ -107,7 +93,6 @@ export class ProjectViewer {
     if (isNext) this.#list.reveal(path);
   }
 
-  /** Atrás y Adelante. */
   async #followAddress(): Promise<void> {
     if (isViewerEntry()) {
       if (location.pathname === this.#path && !this.#leaving) return;
@@ -138,7 +123,6 @@ export class ProjectViewer {
     this.#setDescent(0);
     this.#holdList();
 
-    // El foco va al título: con un lector de pantalla se oye qué proyecto es
     const title = find(this.#dialog, 'h1');
     title.id = 'viewer-title';
     title.tabIndex = -1;
@@ -147,7 +131,6 @@ export class ProjectViewer {
     const cover = this.#cover();
     if (place?.width) {
       if (isFirst && from instanceof HTMLElement) this.#hide(from);
-      // Mientras llega la foto grande se ve la de la lista
       if (picture) find(cover, 'img').style.background = `url("${picture}") center / cover`;
       flyFrom(cover, place);
     }
@@ -163,19 +146,16 @@ export class ProjectViewer {
     return find(this.#dialog, '[data-cover] .device');
   }
 
-  /** Sale por donde se entró. El historial avisa y entonces vuelve la foto. */
   #leave(): void {
     if (!this.#path || this.#leaving) return;
     this.#leaving = true;
     history.back();
   }
 
-  /** La foto regresa a su sitio en la lista. */
   #return(): void {
     const path = this.#path;
     if (!path) return;
     this.#leaving = true;
-    // A mitad de la bajada la foto ya no está a la vista: la ficha se funde sobre la lista
     if (this.#descent) {
       this.#list.reveal(path);
       this.#coverPage(false);
@@ -198,7 +178,6 @@ export class ProjectViewer {
   }
 
   #finishAfter(animation: Animation): void {
-    // Si mientras tanto se abre otra ficha, ya no hay nada que cerrar
     const close = (): void => {
       if (this.#leaving) this.#close();
     };
@@ -210,22 +189,18 @@ export class ProjectViewer {
     if (this.#path && isOutside && event.cancelable) event.preventDefault();
   }
 
-  /** La lista no se mueve de su proyecto mientras hay una ficha encima. */
   #holdList(): void {
     if (this.#path && !this.#leaving && !this.#descent) this.#list.hold(this.#path);
   }
 
-  /** Al final del último proyecto, el scroll de la ficha mueve también la portada. */
   #descend(): void {
     const ending = this.#dialog.querySelector<HTMLElement>('[data-ending]');
-    // Con el final recogido no hay por dónde bajar
     if (!ending?.offsetHeight || !this.#path || this.#leaving) return;
     const { scrollHeight, clientHeight, scrollTop } = this.#dialog;
     const left = scrollHeight - clientHeight - scrollTop;
     const descent = clamp(1 - left / ending.offsetHeight);
     if (descent === this.#descent) return;
     this.#setDescent(descent);
-    // La foto vuelve a su sitio en la lista antes de que la lista se vea detrás
     this.#hide(null);
     this.#list.descend(descent);
     if (descent > 0.985) this.#land();
@@ -243,7 +218,6 @@ export class ProjectViewer {
     find(this.#dialog, 'header').inert = descent > 0.25;
   }
 
-  /** La ficha desaparece y la portada sigue. En el historial se quita: al subir está la lista. */
   #land(): void {
     this.#close();
     this.#list.land();
@@ -256,7 +230,6 @@ export class ProjectViewer {
     this.#leaving = false;
     this.#descent = 0;
     this.#dialog.close();
-    // El navegador devuelve el foco al primero que se abrió, y puede que ahora se vea otro
     if (path) this.#list.focus(path, this.#usesKeyboard);
     this.#clear();
     this.#hide(null);
@@ -265,10 +238,6 @@ export class ProjectViewer {
     this.#releaseScroll();
   }
 
-  /**
-   * En la lista, el scroll vuelve a ser cosa del navegador. Se espera un momento porque Safari lo recoloca
-   * justo después de avisar de que se ha vuelto atrás, y movería la página.
-   */
   #releaseScroll(): void {
     setTimeout(() => {
       if (!isViewerEntry()) history.scrollRestoration = 'auto';
@@ -280,23 +249,19 @@ export class ProjectViewer {
     this.#dialog.replaceChildren();
   }
 
-  /** Aparta la lista y la barra mientras hay una ficha encima. */
   #coverPage(covered: boolean): void {
     document.body.toggleAttribute('data-viewing', covered);
     this.#list.fade(covered ? 0 : 1);
   }
 
-  /** Esconde la foto de la lista que está volando, y enseña la anterior. */
   #hide(thumbnail: HTMLElement | null): void {
     if (this.#hidden) this.#hidden.style.visibility = '';
     this.#hidden = thumbnail;
     if (thumbnail) thumbnail.style.visibility = 'hidden';
   }
 
-  /** Al cambiar el tamaño de la ventana, la lista sigue en el proyecto abierto. */
   #refit(): void {
     if (!this.#path || this.#leaving || this.#descent) return;
-    // Sin recorrido no hay lista detrás: se queda la página del proyecto, que es la dirección actual
     if (this.#list.ready) this.#list.reveal(this.#path);
     else location.reload();
   }

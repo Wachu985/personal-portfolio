@@ -3,7 +3,6 @@ import { clamp } from './math';
 
 const PARALLEL_DOWNLOADS = 6;
 
-/** Primero unos pocos repartidos y luego los de en medio: así se puede bajar enseguida. */
 export function loadingOrder(total: number): number[] {
   const order = new Set([0, total - 1]);
   for (const gap of [8, 4, 2, 1]) {
@@ -12,7 +11,6 @@ export function loadingOrder(total: number): number[] {
   return [...order];
 }
 
-/** Fotogramas numerados de una toma. */
 export class FrameSequence {
   readonly #urlOf: (index: number) => string;
   readonly #onFrame: () => void;
@@ -41,12 +39,11 @@ export class FrameSequence {
         this.#frames[index] = image;
         this.#onFrame();
       } catch {
-        // Si falta uno, se ve el más cercano
+        continue;
       }
     }
   }
 
-  /** Dibuja un instante, con decimales entre dos fotogramas. Devuelve si había algo que dibujar. */
   draw(context: CanvasRenderingContext2D, position: number, box: Box): boolean {
     const last = this.#frames.length - 1;
     const exact = clamp(position, 0, last);

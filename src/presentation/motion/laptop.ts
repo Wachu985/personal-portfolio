@@ -6,13 +6,9 @@ import { CHIPS, HINGE, LAPTOP, LID_CENTER } from './measures';
 import type { Vector } from './vector';
 import { dot, mixVector, normalize, subtract } from './vector';
 
-/* Dónde cae cada pieza del portátil en la imagen: sirve para poner texto encima y para saber qué tapa. */
-
 const DEGREE = Math.PI / 180;
-/** Más cerca de esto, una pieza queda detrás de la cámara. */
 const NEAREST = 0.004;
 
-/** De las medidas de la tapa al espacio: gira con la bisagra. */
 function lidToWorld(opening: number): (point: Vector) => Vector {
   const angle = Math.PI / 2 - opening * DEGREE;
   const cos = Math.cos(angle);
@@ -25,7 +21,6 @@ const onImage = (lens: Lens, box: Box, point: Vector): Point => {
   return [box.x + x * box.width, box.y + y * box.height];
 };
 
-/** Rectángulo de esquinas (-1, 1), (1, 1), (1, -1) y (-1, -1), con cada una donde diga `place`. */
 const quadOf = (lens: Lens, box: Box, place: (x: number, y: number) => Vector): Quad => [
   onImage(lens, box, place(-1, 1)),
   onImage(lens, box, place(1, 1)),
@@ -33,29 +28,24 @@ const quadOf = (lens: Lens, box: Box, place: (x: number, y: number) => Vector): 
   onImage(lens, box, place(-1, -1)),
 ];
 
-/** Un punto de la pantalla, de -1 a 1 en cada eje, en las medidas de la tapa. */
 const onScreen = (x: number, y: number): Vector => [x * 0.15, LID_CENTER + y * 0.09675, 0.0005];
 
-/** Dónde se ve la pantalla del portátil. */
 export function screenQuad(pose: Pose, box: Box): Quad {
   const toWorld = lidToWorld(pose.opening);
   return quadOf(lensOf(pose), box, (x, y) => toWorld(onScreen(x, y)));
 }
 
-/** Dónde se ve la tapa por fuera, o `null` cuando ya mira hacia otro lado. */
 export function lidQuad(pose: Pose, box: Box): Quad | null {
   const toWorld = lidToWorld(pose.opening);
   const outside = -0.0042;
   const surface = toWorld([0, LAPTOP.depth / 2, outside]);
   const normal = subtract(toWorld([0, 0, -1]), toWorld([0, 0, 0]));
   if (dot(subtract(pose.position, surface), normal) <= 0) return null;
-  // Por fuera la tapa se lee al revés: su borde de arriba es el de la bisagra
   return quadOf(lensOf(pose), box, (x, y) =>
     toWorld([(x * LAPTOP.width) / 2, ((1 - y) / 2) * LAPTOP.depth - 0.002, outside]),
   );
 }
 
-/** Dónde se ve un chip de la placa. */
 export function chipQuad(index: number, pose: Pose, box: Box): Quad {
   const chip = CHIPS[index] ?? CHIPS[0];
   return quadOf(lensOf(pose), box, (x, y) => [
@@ -65,20 +55,17 @@ export function chipQuad(index: number, pose: Pose, box: Box): Quad {
   ]);
 }
 
-/** Dónde se ve el centro de un chip. */
 export function chipCenter(index: number, pose: Pose, box: Box): Point {
   const chip = CHIPS[index] ?? CHIPS[0];
   return onImage(lensOf(pose), box, [chip.x, 0.00636, chip.z]);
 }
 
-/** Línea que une el primer chip con el último: da el sitio y el tamaño de la placa en la imagen. */
 export function boardAxis(pose: Pose, box: Box): { middle: Point; length: number } {
   const [x0, y0] = chipCenter(0, pose, box);
   const [x1, y1] = chipCenter(CHIPS.length - 1, pose, box);
   return { middle: [(x0 + x1) / 2, (y0 + y1) / 2], length: Math.hypot(x1 - x0, y1 - y0) };
 }
 
-/** Contorno del portátil visto desde arriba, con las esquinas redondeadas en tres puntos. */
 const OUTLINE: readonly Point[] = [
   [1, 1],
   [-1, 1],
@@ -94,7 +81,6 @@ const OUTLINE: readonly Point[] = [
   }),
 );
 
-/** Silueta de una pieza maciza. Lo que queda detrás de la cámara se recorta. */
 function silhouetteOf(
   bottom: readonly Vector[],
   top: readonly Vector[],
@@ -124,14 +110,11 @@ function silhouetteOf(
 }
 
 export interface Silhouettes {
-  /** La tapa, con su pantalla: a través de ella se ve el fondo. */
   readonly lid: readonly Point[];
   readonly screen: readonly Point[];
-  /** El cuerpo y, mientras sube, el teclado. */
   readonly body: readonly (readonly Point[])[];
 }
 
-/** Lo que tapa el portátil en la imagen. */
 export function silhouettesOf(pose: Pose, box: Box): Silhouettes {
   const toWorld = lidToWorld(pose.opening);
   const lidAt = (z: number): Vector[] =>

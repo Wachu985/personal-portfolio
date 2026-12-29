@@ -14,17 +14,13 @@ import type { Bar } from './bar';
 import { resizeScreen } from './gallery';
 import type { Opening } from './opening';
 
-/** Partes de la escena: la cámara entra en la pantalla, se lee y el portátil se cierra. */
 const INSIDE = 0.3;
 const CLOSING = 0.66;
-/** Mientras se lee, si el contacto no cabe entero, el scroll lo mueve. */
 const READING = [INSIDE + 0.06, CLOSING - 0.04] as const;
 const BAR_HEIGHT = 84;
 const MARGIN = 24;
-/** Lo que avanza la lectura de una parada a otra: queda algo de lo anterior a la vista. */
 const PAGE_SHARE = 0.7;
 
-/** De vuelta a la pantalla para el contacto. Al final, el portátil se cierra. */
 export class ContactScene implements Scene {
   readonly section: HTMLElement;
   readonly #stage: Stage;
@@ -33,7 +29,6 @@ export class ContactScene implements Scene {
   readonly #screen: Surface;
   readonly #view: HTMLElement;
   readonly #sheet: HTMLElement;
-  /** Lo que no cabe, en píxeles. */
   #excess = 0;
 
   constructor(section: HTMLElement, stage: Stage, opening: Opening, bar: Bar) {
@@ -71,13 +66,11 @@ export class ContactScene implements Scene {
     this.#bar.set(step > 3 && step < 33.5 ? 'aside' : reading ? 'solid' : 'clear');
   }
 
-  /** El contacto, con más de una parada si no cabe, y el final de la página, con el pie. */
   rests(total: number): readonly Rest[] {
     const pages = this.#excess / (this.#view.offsetHeight * PAGE_SHARE);
     return [...restsToRead(READING[0] * total, READING[1] * total, pages), restAt(total + 1)];
   }
 
-  /** Avance que deja a la vista un campo o un aviso, o `null` si ya se ve. `progress` es el actual. */
   progressToSee(element: HTMLElement, progress: number, view: View): number | null {
     const { top, bottom } = this.#placeInSheet(element);
     const from = ramp(progress, ...READING) * this.#excess;
@@ -88,7 +81,6 @@ export class ContactScene implements Scene {
     return mix(...READING, this.#excess && to / this.#excess);
   }
 
-  /** Sitio de un elemento dentro de la hoja, sin contar cómo se ve ahora. */
   #placeInSheet(element: HTMLElement): { top: number; bottom: number } {
     let top = 0;
     let node: HTMLElement | null = element;

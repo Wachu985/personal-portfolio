@@ -37,7 +37,6 @@ const { name, role, resume } = Astro.props;
     background: linear-gradient(var(--color-background) 62%, transparent);
   }
 
-  /* En el recorrido solo lleva fondo si hay texto debajo, y se aparta cuando pasa el portátil */
   :global(.journey) header {
     transition: opacity 0.25s;
   }
@@ -51,7 +50,6 @@ const { name, role, resume } = Astro.props;
     pointer-events: none;
   }
 
-  /* Con un proyecto abierto encima manda su propia barra */
   :global([data-viewing]) header {
     visibility: hidden;
   }
@@ -74,7 +72,6 @@ const { name, role, resume } = Astro.props;
     text-decoration: none;
   }
 
-  /* En pantallas táctiles el subrayado se quedaría puesto después de tocar */
   @media (hover: hover) {
     a:hover {
       text-decoration: underline;
@@ -96,27 +93,23 @@ const { name, role, resume } = Astro.props;
       margin-left: clamp(0.5rem, 8.5vw - 1.4rem, 1.5rem);
     }
 
-    /* Sin movimiento no hay botón de pausa y sobra sitio */
     :global(html:not(.moving)) .resume {
       margin-left: 1.25rem;
     }
   }
 
-  /* La letra encoge con la ventana para que todo siga en una línea */
   @media (max-width: 27em) {
     header {
       font-size: clamp(0.8125rem, 3.7vw, 1rem);
     }
   }
 
-  /* Aquí no cabe: queda el botón de la portada */
   @media (max-width: 22.4em) {
     .resume {
       display: none;
     }
   }
 
-  /* Con la letra muy grande la barra taparía media pantalla: no acompaña al bajar */
   @media (max-width: 18em) {
     header {
       position: absolute;

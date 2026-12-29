@@ -73,7 +73,6 @@ const { id } = sections.projects;
     margin-top: 0.6em;
   }
 
-  /* Caben tantas columnas como permita el ancho, haya los proyectos que haya */
   ul {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
@@ -91,7 +90,6 @@ const { id } = sections.projects;
     margin-bottom: 0;
   }
 
-  /* En el recorrido la lista está dentro de la pantalla y pasa de lado. Cada proyecto añade su tramo */
   :global(.journey) section {
     height: calc(var(--count) * 60vh + 100vh);
     padding: 0;

@@ -13,19 +13,12 @@ import type { Stage } from '@/presentation/motion/stage';
 import type { Moment, Scene } from '@/presentation/motion/timeline';
 import type { Bar } from './bar';
 
-/** Altos de ventana que tarda la cámara en alejarse. */
 const RETREAT_SCREENS = 1.2;
-/** Cuándo aparece el texto y cuánto dura cada parada. Igual que en el alto de la sección. */
 const TEXT_AT = 1.1;
 const STOP_SCREENS = 1.5;
 const VEIL = 0.8;
-/** Lo que avanza la lectura de una parada a otra: queda algo de lo anterior a la vista. */
 const PAGE_SHARE = 0.8;
 
-/**
- * La cámara se aleja de la placa y el texto se queda parado encima. Si no cabe todo a la vez, cada grupo
- * tiene su parada.
- */
 export class SkillsScene implements Scene {
   readonly section: HTMLElement;
   readonly #stage: Stage;
@@ -33,7 +26,6 @@ export class SkillsScene implements Scene {
   readonly #jobCount: number;
   readonly #sheet: HTMLElement;
   readonly #groups: readonly HTMLElement[];
-  /** Lo que no cabe de cada parada, en píxeles. */
   #excess: readonly number[] = [0];
 
   constructor(section: HTMLElement, stage: Stage, bar: Bar, jobCount: number) {
@@ -45,7 +37,6 @@ export class SkillsScene implements Scene {
     this.#groups = findAll(section, '[data-group]');
   }
 
-  /** Reparte el texto en paradas. Cambia el alto de la sección. */
   resize(): void {
     const free = this.#sheet.clientHeight;
     const over = (height: number): number => Math.max(0, height - free);
@@ -71,7 +62,6 @@ export class SkillsScene implements Scene {
 
     const start = this.#startBox(view, exit, approach);
     const far = mixBox(start, laptopBox(view, 0), smooth(away));
-    // Al llegar al contacto la placa tiene que caer donde la deja la toma siguiente
     const next = alignedBox(shown, ABOVE_BOARD, laptopBox(view, 0));
     const box = away < 1 ? far : mixBox(far, next, smooth(1 - ramp(left, 0.05, 0.9)));
 
@@ -79,7 +69,6 @@ export class SkillsScene implements Scene {
     this.#read(readingAt((screens - TEXT_AT) / STOP_SCREENS, this.#excess.length));
   }
 
-  /** Una parada por grupo, y más si no cabe. */
   rests(): readonly Rest[] {
     const height = this.#sheet.clientHeight * PAGE_SHARE;
     return this.#excess
@@ -97,7 +86,6 @@ export class SkillsScene implements Scene {
     return mixBox(chipBox(view, takeOfChip(last), last), there, smooth(approach));
   }
 
-  /** Cada grupo espera abajo, está puesto o se ha ido por arriba. */
   #read({ page, isOpen, progress }: Reading): void {
     const isSplit = this.#excess.length > 1;
     this.#groups.forEach((group, index) => {
@@ -105,7 +93,6 @@ export class SkillsScene implements Scene {
       const place = own > page ? 'next' : own === page && isOpen ? 'here' : 'past';
       if (group.dataset['place'] !== place) group.dataset['place'] = place;
     });
-    // Está centrado: lo que sobra se reparte entre arriba y abajo
     const excess = this.#excess[page] ?? 0;
     this.#sheet.style.transform = excess ? `translateY(${excess * (0.5 - progress)}px)` : '';
     this.#bar.set(excess && isOpen ? 'solid' : 'clear');

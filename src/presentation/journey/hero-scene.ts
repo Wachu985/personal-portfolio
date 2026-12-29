@@ -12,7 +12,6 @@ import { CLOSED_STEPS } from './opening';
 const ARRIVAL_DELAY = 0.3;
 const ARRIVAL_SECONDS = 1.6;
 
-/** La portada: la tapa con la presentación, que se abre al bajar. */
 export class HeroScene implements Scene {
   readonly section: HTMLElement;
   readonly #stage: Stage;
@@ -27,7 +26,6 @@ export class HeroScene implements Scene {
     this.#opening = opening;
     this.#gallery = gallery;
     this.#bar = bar;
-    // Desde un enlace se puede empezar más abajo: la foto de la tapa solo se ve si se pasa por aquí
     this.#markAsPast(true);
   }
 
@@ -35,7 +33,6 @@ export class HeroScene implements Scene {
     this.section.toggleAttribute('data-past', isPast);
   }
 
-  /** Avanza la llegada. Devuelve si aún no ha terminado. */
   arrive(seconds: number): boolean {
     this.#elapsed = Math.min(this.#elapsed + seconds, ARRIVAL_SECONDS);
     return this.#elapsed < ARRIVAL_SECONDS;
