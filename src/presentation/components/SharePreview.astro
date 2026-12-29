@@ -1,0 +1,40 @@
+---
+import { getImage } from 'astro:assets';
+import type { Picture } from '@/domain/picture';
+import { publicPath } from '@/presentation/format/routes';
+
+interface Props {
+  readonly title: string;
+  readonly description: string;
+  readonly picture?: Picture | undefined;
+}
+
+const SIZE = { width: 1200, height: 630 };
+
+const { title, description, picture } = Astro.props;
+const absolute = (path: string): string => new URL(path, Astro.site).href;
+const framed =
+  picture &&
+  (await getImage({
+    src: picture.file,
+    ...SIZE,
+    fit: 'framed',
+    background: '#000',
+    format: 'jpg',
+    quality: 85,
+  }));
+
+const address = absolute(Astro.url.pathname);
+const image = absolute(framed?.src ?? publicPath('/share.jpg'));
+---
+
+<link rel="canonical" href={address} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={address} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content={String(SIZE.width)} />
+<meta property="og:image:height" content={String(SIZE.height)} />
+<meta property="og:image:alt" content={picture?.alt ?? title} />
+<meta name="twitter:card" content="summary_large_image" />

@@ -1,6 +1,7 @@
 ---
 import { getPortfolio } from '@/composition/portfolio';
 import type { Project } from '@/domain/project';
+import { coverAlt } from '@/presentation/format/cover-alt';
 import BaseLayout from '@/presentation/layouts/BaseLayout.astro';
 import NextStep from '@/presentation/project/NextStep.astro';
 import ProjectHeader from '@/presentation/project/ProjectHeader.astro';
@@ -24,7 +25,11 @@ export async function getStaticPaths() {
 const { project, next, author, resume } = Astro.props;
 ---
 
-<BaseLayout title={`${project.name} by ${author}`} description={project.tagline}>
+<BaseLayout
+  title={`${project.name} by ${author}`}
+  description={project.tagline}
+  picture={{ file: project.cover.file, alt: coverAlt(project.cover) }}
+>
   <ProjectHeader slot="header" slug={project.slug} author={author} resume={resume} />
   <ProjectStory project={project} />
   <NextStep next={next} />

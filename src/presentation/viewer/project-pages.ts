@@ -2,8 +2,12 @@ import { find, findAll } from '@/presentation/dom';
 
 export interface ProjectPage {
   readonly title: string;
+  readonly address: string;
   content(): DocumentFragment;
 }
+
+export const canonicalLink = (page: Document): HTMLLinkElement =>
+  find<HTMLLinkElement>(page, 'link[rel="canonical"]');
 
 async function adoptStyles(source: Document): Promise<void> {
   const present = new Set(
@@ -36,6 +40,7 @@ async function load(path: string): Promise<ProjectPage> {
   await adoptStyles(page);
   return {
     title: page.title,
+    address: canonicalLink(page).href,
     content: () => document.importNode(content, true),
   };
 }

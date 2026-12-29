@@ -4,7 +4,15 @@ const LAYERS = [
   {
     name: 'infrastructure',
     layers: ['domain', 'application'],
-    packages: ['astro:content', 'astro/loaders', 'astro/zod', 'node:fs'],
+    packages: [
+      'astro',
+      'astro:content',
+      'astro/assets/services/sharp',
+      'astro/loaders',
+      'astro/zod',
+      'node:fs',
+      'sharp',
+    ],
   },
   { name: 'composition', layers: ['domain', 'application', 'infrastructure'], packages: [] },
   { name: 'presentation', layers: ['domain', 'application'], packages: ['astro:assets'] },

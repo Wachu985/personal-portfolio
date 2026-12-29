@@ -9,6 +9,7 @@ const geist = (weight: 300 | 400 | 500) => ({
 export default defineConfig({
   site: 'https://wachu985.hopto.org',
   trailingSlash: 'always',
+  image: { service: { entrypoint: './src/infrastructure/images/framed-image-service.ts' } },
   fonts: [
     {
       provider: fontProviders.local(),

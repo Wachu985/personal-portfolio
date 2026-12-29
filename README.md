@@ -89,6 +89,8 @@ To remove a project, delete its folder. To move it, change `order`.
   name changes, update `resume` in `content/profile.yaml`.
 - **WhatsApp:** `whatsapp`, under `contact`, in `content/profile.yaml`. It needs the country code.
 - **Site icon:** `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`, in `public/`.
+- **Link preview of the home page:** `share.jpg`, in `public/`, 1200 × 630. It shows the name, the role and
+  the introduction, so replace it when they change.
 - **Placeholder images:** add `provisional: true` to `cover`, and remove it when you add the real
   screenshot.
 
@@ -97,6 +99,20 @@ old one if the name is the same. This does not happen on the published site.
 
 If a value or an image is missing, or a link is wrong, the build fails and the error names the file. A test
 also checks that the code never mentions a specific project or job.
+
+## Link previews
+
+LinkedIn, WhatsApp and X show an image, a title and a description when someone shares a link. The tags are in
+[`SharePreview.astro`](src/presentation/components/SharePreview.astro), and their addresses come from `site`
+and `base` in `astro.config.ts`.
+
+- The home page uses `public/share.jpg`.
+- Each project uses its cover. The build turns it into a 1200 × 630 JPG, because LinkedIn does not list WebP
+  among its formats. [`framed-image-service.ts`](src/infrastructure/images/framed-image-service.ts) draws it.
+- The 404 page has no preview: `shareable={false}` removes it.
+
+LinkedIn keeps the old preview for a while. To refresh it, open the address in the
+[Post Inspector](https://www.linkedin.com/post-inspector/).
 
 ## Motion
 

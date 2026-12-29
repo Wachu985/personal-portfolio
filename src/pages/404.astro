@@ -10,6 +10,7 @@ const { profile } = await getPortfolio();
 <BaseLayout
   title={`Page not found, ${profile.name}`}
   description="This address doesn’t lead to any page."
+  shareable={false}
 >
   <SiteHeader slot="header" name={profile.name} role={profile.role} resume={profile.resume} />
   <NotFound />

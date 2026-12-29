@@ -19,7 +19,8 @@
     "check": "pnpm format:check && pnpm lint && pnpm types && pnpm test && pnpm build"
   },
   "dependencies": {
-    "astro": "7.5.3"
+    "astro": "7.5.3",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

@@ -2,7 +2,8 @@ import { find, findAll } from '@/presentation/dom';
 import { clamp, ramp } from '@/presentation/motion/math';
 import { flyFrom, flyTo, rise, vanish } from './flight';
 import type { ProjectList } from './project-list';
-import type { ProjectPages } from './project-pages';
+import type { ProjectPage, ProjectPages } from './project-pages';
+import { canonicalLink } from './project-pages';
 
 const VIEWER_STATE = { viewer: true };
 const isViewerEntry = (): boolean =>
@@ -26,7 +27,7 @@ export class ProjectViewer {
   readonly #pages: ProjectPages;
   readonly #list: ProjectList;
   readonly #onContent: () => void;
-  readonly #homeTitle = document.title;
+  readonly #home = { title: document.title, address: canonicalLink(document).href };
   #path: string | null = null;
   #hidden: HTMLElement | null = null;
   #leaving = false;
@@ -115,7 +116,7 @@ export class ProjectViewer {
     this.#leaving = false;
     this.#clear();
     this.#dialog.replaceChildren(page.content());
-    document.title = page.title;
+    this.#identifyAs(page);
     this.#onContent();
     this.#coverPage(true);
     if (!this.#dialog.open) this.#dialog.showModal();
@@ -140,6 +141,11 @@ export class ProjectViewer {
     );
     const next = this.#dialog.querySelector<HTMLAnchorElement>('[data-project-link]');
     if (next) void this.#pages.get(next.pathname).catch(() => undefined);
+  }
+
+  #identifyAs({ title, address }: Pick<ProjectPage, 'title' | 'address'>): void {
+    document.title = title;
+    canonicalLink(document).href = address;
   }
 
   #cover(): HTMLElement {
@@ -234,7 +240,7 @@ export class ProjectViewer {
     this.#clear();
     this.#hide(null);
     this.#coverPage(false);
-    document.title = this.#homeTitle;
+    this.#identifyAs(this.#home);
     this.#releaseScroll();
   }
 
