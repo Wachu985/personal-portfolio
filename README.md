@@ -11,7 +11,7 @@ pnpm install
 pnpm dev
 ```
 
-The site runs at `http://localhost:4321/personal-portfolio/`.
+The site runs at `http://localhost:4321`.
 
 ## Commands
 
@@ -127,13 +127,13 @@ back.
 
 ## Deployment
 
-The site is published at `https://wachu985.github.io/personal-portfolio/` with GitHub Pages. Every push to `main` runs all the
+The site is published at `https://wachu985.hopto.org` with GitHub Pages. Every push to `main` runs all the
 checks and, if they pass, publishes the site. The workflow is in
 [`deploy.yml`](.github/workflows/deploy.yml). If a check fails, the previous version stays online.
 
-GitHub serves the site from a folder with the name of the repository. That folder is `base` in
-`astro.config.ts`: if you rename the repository, change it too. If you move the site to its own domain,
-update `site` and remove `base`.
+The domain is set in the repository, under **Settings → Pages → Custom domain**, and in `site` in
+`astro.config.ts`. Without a custom domain, GitHub serves the site from a folder with the name of the
+repository: add `base: '/repository-name'` to `astro.config.ts`.
 
 Internal links and files from `public/` get that folder from
 [`routes.ts`](src/presentation/format/routes.ts).

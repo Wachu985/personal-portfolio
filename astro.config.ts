@@ -7,8 +7,7 @@ const geist = (weight: 300 | 400 | 500) => ({
 });
 
 export default defineConfig({
-  site: 'https://wachu985.github.io',
-  base: '/personal-portfolio',
+  site: 'https://wachu985.hopto.org',
   trailingSlash: 'always',
   fonts: [
     {
